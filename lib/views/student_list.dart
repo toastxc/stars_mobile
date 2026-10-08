@@ -41,7 +41,6 @@ class _StudentListState extends State<StudentList> {
 
   @override
   Widget build(BuildContext context) {
-    print(students.length.toString());
 
     return Scaffold(
       appBar: AppBar(
