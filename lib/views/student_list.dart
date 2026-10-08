@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:http/http.dart' as http;
+import 'package:stars_mobile/api/student/index.dart';
 import 'dart:convert';
+
+import '../api/api.dart';
 // import 'package:stars_mobile/api/api.dart';
 
 class StudentList extends StatefulWidget {
@@ -13,9 +17,9 @@ class StudentList extends StatefulWidget {
 }
 
 class _StudentListState extends State<StudentList> {
-  static const String api = 'localhost:8000/api/v1';
+  final api = Get.find<API>();
 
-  List students = [];
+  List<Students> students = [];
 
   @override
   void initState() {
@@ -24,18 +28,19 @@ class _StudentListState extends State<StudentList> {
   }
 
   Future<void> fetchStudents() async {
-    final response = await http.get(Uri.parse('$api/students'));
+    final response = await api.studentIndex();
 
-    if (response.statusCode == 200) {
-      var studentData = json.decode(response.body);
-      return studentData;
+    if (response.$1 == 200) {
+      students = response.$2.students!;
     } else {
-      throw Exception('Failed to load student data: ${response.statusCode}');
+      throw Exception('Failed to load student data: ${response.$1}');
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    print(students.length.toString());
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white12,
@@ -45,7 +50,7 @@ class _StudentListState extends State<StudentList> {
         child: ListView.builder(
           itemCount: students.length,
           itemBuilder: (context, index) {
-            return ListTile(title: Text(students[index]['name']));
+            return ListTile(title: Text(students[index].givenName!));
           },
         ),
       ),
