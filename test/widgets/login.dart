@@ -8,12 +8,14 @@ void main() {
     //
   }
 
-  testWidgets('valid credentials navigate to main page', (WidgetTester tester) async {
-    await tester.pumpWidget(
-      ChangeNotifierProvider(
-      //
-      ),
-    );
+  testWidgets('valid credentials navigate to main page', (
+    WidgetTester tester,
+  ) async {
+    // await tester.pumpWidget(
+    //   ChangeNotifierProvider(
+    //   //
+    //   ),
+    // );
     await tester.pumpAndSettle();
 
     // verify UI elements exist
@@ -21,7 +23,10 @@ void main() {
     expect(find.byType(TextFormField), findsNWidgets(2)); // Email & Password
 
     // enters credentials
-    await tester.enterText(find.byType(TextFormField).first, 'test@example.com');
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'test@example.com',
+    );
     await tester.enterText(find.byType(TextFormField).last, 'Password1');
 
     // taps the login button
@@ -29,11 +34,5 @@ void main() {
     await tester.pumpAndSettle();
 
     // verify it navigates away from the login screen??
-  
   });
 }
-}
-
-
-
-

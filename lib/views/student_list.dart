@@ -1,9 +1,7 @@
-
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 // import 'package:stars_mobile/api/api.dart';
-
 
 class StudentList extends StatefulWidget {
   const StudentList({super.key});
@@ -25,11 +23,10 @@ class _StudentListState extends State<StudentList> {
     fetchStudents();
   }
 
-  Future<void> fetchStudents() async{
+  Future<void> fetchStudents() async {
     final response = await http.get(Uri.parse('$api/students'));
 
-    if (response.statusCode == 200)
-    {
+    if (response.statusCode == 200) {
       var studentData = json.decode(response.body);
       return studentData;
     } else {
@@ -42,19 +39,16 @@ class _StudentListState extends State<StudentList> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white12,
-        title: Text('Student List')
+        title: Text('Student List'),
       ),
       body: Center(
         child: ListView.builder(
           itemCount: students.length,
           itemBuilder: (context, index) {
-            return ListTile(
-              title: Text(students[index]['name']),
-            );
-          }
-        )
-      )
+            return ListTile(title: Text(students[index]['name']));
+          },
+        ),
+      ),
     );
   }
 }
-

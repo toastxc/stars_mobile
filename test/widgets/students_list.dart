@@ -1,29 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
 import 'package:provider/provider.dart';
+import 'package:stars_mobile/api/api.dart';
 import 'package:stars_mobile/main.dart';
 
 void main() {
   setUp(() async {
-    final mockDataSource = await MockDataSource.createAsync();
-    Get.put<MockDataSource>(mockDataSource);
+    var api = API(
+      "http://localhost:8000/api/v1",
+      "test@example.com",
+      "Password1",
+    );
+    api.login();
+
+    Get.put<API>(api);
   });
 
   testWidgets('renders assigned students', (WidgetTester tester) async {
-    final database = Get.find<MockDataSource>();
+    final api = Get.find<API>();
 
-    await database.addStudent(
-      Student(id: '1', givenName: 'student', familyName: '1'),
-    );
-    await database.addStudent(
-      Student(id: '2', givenName: 'student', familyName: '2'),
-    );
+    // ID chosen at random?
+    var students = await api.studentIndex();
 
-    await tester.pumpWidget(
-      ChangeNotifierProvider(
-        //
-      ),
-    );
+    // await tester.pumpWidget(
+    //   ChangeNotifierProvider(
+    //     //
+    //   ),
+    // );
 
     await tester.pumpAndSettle();
 

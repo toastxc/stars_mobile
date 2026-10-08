@@ -6,8 +6,9 @@ class StudentShowResult {
   StudentShowResult({this.student, this.reminder, this.notes});
 
   StudentShowResult.fromJson(Map<String, dynamic> json) {
-    student =
-        json['student'] != null ? Student.fromJson(json['student']) : null;
+    student = json['student'] != null
+        ? Student.fromJson(json['student'])
+        : null;
     reminder = json['reminder'];
     if (json['notes'] != null) {
       notes = <Notes>[];
@@ -37,12 +38,13 @@ class Student {
   String? createdAt;
   String? updatedAt;
 
-  Student(
-      {this.id,
-      this.givenName,
-      this.familyName,
-      this.createdAt,
-      this.updatedAt});
+  Student({
+    this.id,
+    this.givenName,
+    this.familyName,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Student.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -71,13 +73,14 @@ class Notes {
   String? createdAt;
   String? updatedAt;
 
-  Notes(
-      {this.id,
-      this.studentId,
-      this.lecturerId,
-      this.content,
-      this.createdAt,
-      this.updatedAt});
+  Notes({
+    this.id,
+    this.studentId,
+    this.lecturerId,
+    this.content,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Notes.fromJson(Map<String, dynamic> json) {
     id = json['id'];

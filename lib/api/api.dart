@@ -27,6 +27,4 @@ class API {
     final response = await client!.get(Uri.parse("$url/students/$studentId"));
     return StudentShowResult.fromJson(jsonDecode(response.body));
   }
-
-
 }
