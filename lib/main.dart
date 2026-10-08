@@ -83,8 +83,8 @@ class _MyHomePageState extends State<MyHomePage> {
         child: ListView(
           children: [
             ListTile(
-              title: const Text('All Students'),
-              leading: Icon(Icons.person),
+              title: const Text('Main'),
+              // leading: Icon(Icons.indeterminate_check_box),
               selected: _selectedIndex == 0,
               onTap: () {
                 _onItemTapped(0);
@@ -93,8 +93,8 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
 
             ListTile(
-              title: const Text('About'),
-              leading: Icon(Icons.question_mark_outlined),
+             title: const Text('All Students'),
+                         leading: Icon(Icons.person),
               selected: _selectedIndex == 1,
               onTap: () async {
                 _onItemTapped(1);
@@ -148,31 +148,9 @@ class _mainPageState extends State<mainPage> {
         // wireframe for each widget.
         mainAxisAlignment: .center,
         children: [
-          IconButton.filled(
-            // example of using the API :3
-            onPressed: () async {
-              var api = API(
-                "http://localhost:8000/api/v1",
-                "test@example.com",
-                "Password1",
-              );
-              api.login();
+ 
 
-              var result = await api.studentIndex();
-
-              // does it work?
-              if (result.$1 == 200) {
-                var id = result.$2.students![0].id;
-
-                var student = await api.studentShow(id!);
-
-                print(student.$2.notes![0].content);
-              }
-            },
-            icon: Icon(Icons.abc),
-          ),
-
-          const Text('You have pushed the button this many times:'),
+            Text("Welcome to STARS!")
         ],
       ),
     );
