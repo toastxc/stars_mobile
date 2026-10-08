@@ -15,7 +15,7 @@ class StudentList extends StatefulWidget {
 }
 
 class _StudentListState extends State<StudentList> {
-  static const String api = API.apiUrl;
+  static const String api = 'localhost:8000/api/v1';
 
   List students = [];
 
