@@ -1,7 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
+import 'package:stars_mobile/views/student_list.dart';
 
 void main() {
+  var api = API(
+    "http://localhost:8000/api/v1",
+    "test@example.com",
+    "Password1",
+  );
+  api.login();
+
+  Get.put<API>(api);
+
   runApp(const MyApp());
 }
 
@@ -55,28 +66,45 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
+  int _selectedIndex = 0;
 
-  void _incrementCounter() {
+  void _onItemTapped(int index) {
     setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
+      _selectedIndex = index;
     });
   }
 
+  final pages = [mainPage(), StudentList()];
+
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
     return Scaffold(
+      drawer: Drawer(
+        child: ListView(
+          children: [
+            ListTile(
+              title: const Text('All Students'),
+              leading: Icon(Icons.person),
+              selected: _selectedIndex == 0,
+              onTap: () {
+                _onItemTapped(0);
+                Navigator.pop(context);
+              },
+            ),
+
+            ListTile(
+              title: const Text('About'),
+              leading: Icon(Icons.question_mark_outlined),
+              selected: _selectedIndex == 1,
+              onTap: () async {
+                _onItemTapped(1);
+                Navigator.pop(context);
+              },
+            ),
+          ],
+        ),
+      ),
+
       appBar: AppBar(
         // TRY THIS: Try changing the color here to a specific color (to
         // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
@@ -86,58 +114,66 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(widget.title),
       ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: .center,
-          children: [
-            IconButton.filled(
-              // example of using the API :3
-              onPressed: () async {
-                var api = API(
-                  "http://localhost:8000/api/v1",
-                  "test@example.com",
-                  "Password1",
-                );
-                api.login();
+      body: pages[_selectedIndex],
+    );
+  }
+}
 
-                var studentlist = await api.studentIndex();
+class mainPage extends StatefulWidget {
+  const mainPage({super.key});
 
-                var id = studentlist.students![0].id;
+  @override
+  State<mainPage> createState() => _mainPageState();
+}
+
+class _mainPageState extends State<mainPage> {
+  @override
+  Widget build(BuildContext context) {
+    return Center(
+      // Center is a layout widget. It takes a single child and positions it
+      // in the middle of the parent.
+      child: Column(
+        // Column is also a layout widget. It takes a list of children and
+        // arranges them vertically. By default, it sizes itself to fit its
+        // children horizontally, and tries to be as tall as its parent.
+        //
+        // Column has various properties to control how it sizes itself and
+        // how it positions its children. Here we use mainAxisAlignment to
+        // center the children vertically; the main axis here is the vertical
+        // axis because Columns are vertical (the cross axis would be
+        // horizontal).
+        //
+        // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
+        // action in the IDE, or press "p" in the console), to see the
+        // wireframe for each widget.
+        mainAxisAlignment: .center,
+        children: [
+          IconButton.filled(
+            // example of using the API :3
+            onPressed: () async {
+              var api = API(
+                "http://localhost:8000/api/v1",
+                "test@example.com",
+                "Password1",
+              );
+              api.login();
+
+              var result = await api.studentIndex();
+
+              // does it work?
+              if (result.$1 == 200) {
+                var id = result.$2.students![0].id;
 
                 var student = await api.studentShow(id!);
 
-                print(student.notes![0].content);
-              },
-              icon: Icon(Icons.abc),
-            ),
+                print(student.$2.notes![0].content);
+              }
+            },
+            icon: Icon(Icons.abc),
+          ),
 
-            const Text('You have pushed the button this many times:'),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
+          const Text('You have pushed the button this many times:'),
+        ],
       ),
     );
   }
