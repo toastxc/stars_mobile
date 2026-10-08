@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:stars_mobile/api/api.dart';
 
 void main() {
   runApp(const MyApp());
@@ -6,6 +7,8 @@ void main() {
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
+
+  
 
   // This widget is the root of your application.
   @override
@@ -104,6 +107,34 @@ class _MyHomePageState extends State<MyHomePage> {
           // wireframe for each widget.
           mainAxisAlignment: .center,
           children: [
+            IconButton.filled(
+
+
+
+              // example of using the API :3
+
+              onPressed: () async {
+                var api = API(
+                  "http://localhost:8000/api/v1",
+                  "test@example.com",
+                  "Password1",
+                );
+                api.login();
+                
+                var studentlist = await api.studentIndex();
+
+                var id = studentlist.students![0].id;
+
+                var student = await api.studentShow(id!);
+                
+                print(student.notes![0].content);
+
+                
+
+              },
+              icon: Icon(Icons.abc),
+            ),
+
             const Text('You have pushed the button this many times:'),
             Text(
               '$_counter',
