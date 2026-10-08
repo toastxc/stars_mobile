@@ -12,19 +12,26 @@ class API {
 
   API(this.url, this.username, this.password);
 
-  void login() {
+  http_auth.BasicAuthClient? login() {
     client = http_auth.BasicAuthClient(username, password);
     password = "REDACTED";
+    return client;
   }
 
   // API CALLS
-  Future<StudentIndexResult> studentIndex() async {
+  Future<(int, StudentIndexResult)> studentIndex() async {
     final response = await client!.get(Uri.parse("$url/students/"));
-    return StudentIndexResult.fromJson(jsonDecode(response.body));
+    return (
+      response.statusCode,
+      StudentIndexResult.fromJson(jsonDecode(response.body)),
+    );
   }
 
-  Future<StudentShowResult> studentShow(int studentId) async {
+  Future<(int, StudentShowResult)> studentShow(int studentId) async {
     final response = await client!.get(Uri.parse("$url/students/$studentId"));
-    return StudentShowResult.fromJson(jsonDecode(response.body));
+    return (
+      response.statusCode,
+      StudentShowResult.fromJson(jsonDecode(response.body)),
+    );
   }
 }
