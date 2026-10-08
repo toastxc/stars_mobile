@@ -31,7 +31,9 @@ class _StudentListState extends State<StudentList> {
     final response = await api.studentIndex();
 
     if (response.$1 == 200) {
-      students = response.$2.students!;
+      setState(() {
+        students = response.$2.students!;
+      });
     } else {
       throw Exception('Failed to load student data: ${response.$1}');
     }
