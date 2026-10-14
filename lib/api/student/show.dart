@@ -5,8 +5,9 @@ class StudentShowResult {
   StudentShowResult({this.student, this.notes});
 
   StudentShowResult.fromJson(Map<String, dynamic> json) {
-    student =
-        json['student'] != null ? Student.fromJson(json['student']) : null;
+    student = json['student'] != null
+        ? Student.fromJson(json['student'])
+        : null;
     if (json['notes'] != null) {
       notes = <Notes>[];
       json['notes'].forEach((v) {
