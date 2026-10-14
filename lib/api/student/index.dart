@@ -32,54 +32,48 @@ class StudentIndexResult {
 }
 
 class Students {
-  int? id;
   String? givenName;
   String? familyName;
+  int? id;
   List<int>? tags;
 
-  Students({this.id, this.givenName, this.familyName, this.tags});
+  Students({this.givenName, this.familyName, this.id, this.tags});
 
   Students.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
     givenName = json['given_name'];
     familyName = json['family_name'];
+    id = json['id'];
     tags = json['tags'].cast<int>();
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
     data['given_name'] = givenName;
     data['family_name'] = familyName;
+    data['id'] = id;
     data['tags'] = tags;
     return data;
   }
 }
 
 class Tags {
-  int? id;
   String? text;
   String? color;
-  String? createdAt;
-  String? updatedAt;
+  int? id;
 
-  Tags({this.id, this.text, this.color, this.createdAt, this.updatedAt});
+  Tags({this.text, this.color, this.id});
 
   Tags.fromJson(Map<String, dynamic> json) {
-    id = json['id'];
     text = json['text'];
     color = json['color'];
-    createdAt = json['created_at'];
-    updatedAt = json['updated_at'];
+    id = json['id'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['id'] = id;
     data['text'] = text;
     data['color'] = color;
-    data['created_at'] = createdAt;
-    data['updated_at'] = updatedAt;
+    data['id'] = id;
     return data;
   }
 }
