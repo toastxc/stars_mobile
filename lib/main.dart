@@ -76,6 +76,8 @@ class _MyHomePageState extends State<MyHomePage> {
 
   final pages = [mainPage(), StudentList()];
 
+  final titles = ["Home", "Students"];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -93,8 +95,8 @@ class _MyHomePageState extends State<MyHomePage> {
             ),
 
             ListTile(
-             title: const Text('All Students'),
-                         leading: Icon(Icons.person),
+              title: const Text('All Students'),
+              leading: Icon(Icons.person),
               selected: _selectedIndex == 1,
               onTap: () async {
                 _onItemTapped(1);
@@ -112,7 +114,7 @@ class _MyHomePageState extends State<MyHomePage> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         // Here we take the value from the MyHomePage object that was created by
         // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
+        title: Text(titles[_selectedIndex]),
       ),
       body: pages[_selectedIndex],
     );
@@ -147,11 +149,7 @@ class _mainPageState extends State<mainPage> {
         // action in the IDE, or press "p" in the console), to see the
         // wireframe for each widget.
         mainAxisAlignment: .center,
-        children: [
- 
-
-            Text("Welcome to STARS!")
-        ],
+        children: [Text("Welcome to STARS!")],
       ),
     );
   }
