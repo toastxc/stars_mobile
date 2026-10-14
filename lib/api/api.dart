@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http_auth/http_auth.dart' as http_auth;
+import 'package:stars_mobile/api/note/destroy.dart';
 import 'package:stars_mobile/api/note/store.dart';
 import 'package:stars_mobile/api/student/index.dart';
 import 'package:stars_mobile/api/student/show.dart';
@@ -48,6 +49,21 @@ class API {
     return (
       response.statusCode,
       NoteStoreResult.fromJson(jsonDecode(response.body)),
+    );
+  }
+
+
+    Future<(int, NoteDestroyResult)> noteDelete(
+    int noteId,
+    String content,
+  ) async {
+    final response = await client!.delete(
+      Uri.parse("$url/notes/$noteId"),
+
+    );
+    return (
+      response.statusCode,
+      NoteDestroyResult.fromJson(jsonDecode(response.body)),
     );
   }
 }
