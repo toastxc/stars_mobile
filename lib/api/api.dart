@@ -66,4 +66,21 @@ class API {
       NoteDestroyResult.fromJson(jsonDecode(response.body)),
     );
   }
+
+
+    Future<(int, NoteStoreResult)> noteEdit(
+    int noteId,
+    String content,
+  ) async {
+    var note = NoteSend(content: content);
+    final response = await client!.post(
+       Uri.parse("$url/notes/$noteId"),
+      body: note,
+    );
+    return (
+      response.statusCode,
+      NoteStoreResult.fromJson(jsonDecode(response.body)),
+    );
+  }
+
 }
