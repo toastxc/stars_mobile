@@ -1,11 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart' as http;
 import 'package:stars_mobile/api/student/index.dart';
-import 'dart:convert';
-
 import '../api/api.dart';
-// import 'package:stars_mobile/api/api.dart';
 
 class StudentList extends StatefulWidget {
   const StudentList({super.key});
@@ -41,11 +37,9 @@ class _StudentListState extends State<StudentList> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.white12,
-        title: Text('Student List'),
       ),
       body: Center(
         child: ListView.builder(
