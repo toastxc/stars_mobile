@@ -38,9 +38,10 @@ class _StudentListState extends State<StudentList> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.white12,
-      ),
+      // todo for future use, sorting, etc
+      // appBar: AppBar(
+      //   backgroundColor: Colors.white12,
+      // ),
       body: Center(
         child: ListView.builder(
           itemCount: students.length,
