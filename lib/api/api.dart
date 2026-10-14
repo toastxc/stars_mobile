@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http_auth/http_auth.dart' as http_auth;
+import 'package:stars_mobile/api/note/store.dart';
 import 'package:stars_mobile/api/student/index.dart';
 import 'package:stars_mobile/api/student/show.dart';
 
@@ -32,6 +33,21 @@ class API {
     return (
       response.statusCode,
       StudentShowResult.fromJson(jsonDecode(response.body)),
+    );
+  }
+
+  Future<(int, NoteStoreResult)> noteStore(
+    int studentId,
+    String content,
+  ) async {
+    var note = NoteSend(content: content);
+    final response = await client!.post(
+      Uri.parse("$url/notes?student_id=$studentId"),
+      body: note,
+    );
+    return (
+      response.statusCode,
+      NoteStoreResult.fromJson(jsonDecode(response.body)),
     );
   }
 }
