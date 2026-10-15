@@ -16,6 +16,7 @@ class _StudentListState extends State<StudentList> {
   final api = Get.find<API>();
 
   List<Students> students = [];
+  List<Tags> tags = [];
 
   @override
   void initState() {
@@ -46,7 +47,15 @@ class _StudentListState extends State<StudentList> {
         child: ListView.builder(
           itemCount: students.length,
           itemBuilder: (context, index) {
-            return ListTile(title: Text(students[index].givenName!));
+            return ListTile(
+                title: ElevatedButton(
+                  onPressed: () {
+                    print('Button Pressed: ${students[index].givenName!}');
+                    //_FetchNotes(students[index].givenName!);
+                  },
+                  child: Text('Name: ${students[index].givenName!}, Id: ${students[index].id}, Tags: ${tags[index]}.text'),
+                ),
+            );
           },
         ),
       ),
