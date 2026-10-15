@@ -67,6 +67,8 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+  var api = Get.find<API>();
+
   int _selectedIndex = 0;
 
   void _onItemTapped(int index) {
@@ -75,12 +77,19 @@ class _MyHomePageState extends State<MyHomePage> {
     });
   }
 
+  void logOut() {
+    if (!api.loggedIn) {
+      _onItemTapped(2);
+    }
+  }
+
   final pages = [mainPage(), StudentList(), LoginPage()];
 
   final titles = ["Home", "Students", "Log In"];
 
   @override
   Widget build(BuildContext context) {
+    logOut();
     return Scaffold(
       drawer: Drawer(
         child: ListView(
