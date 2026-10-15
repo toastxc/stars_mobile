@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
 
-
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
 
@@ -16,7 +15,7 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageForm extends State<LoginPage> {
-   var api = Get.find<API>();
+  var api = Get.find<API>();
   var username = TextEditingController();
   var password = TextEditingController();
 
@@ -53,10 +52,6 @@ class _LoginPageForm extends State<LoginPage> {
 
         FilledButton(
           onPressed: () async {
-
-            
-          
-
             // print(_LoginPageForm().)
             ScaffoldMessenger.of(
               context,
@@ -67,11 +62,7 @@ class _LoginPageForm extends State<LoginPage> {
             api.login();
 
             var result = await api.studentIndex();
-            if (result.$1 == 200) {
-           
-
-            }
-
+            if (result.$1 == 200) {}
           },
           child: Text('submit'),
         ),

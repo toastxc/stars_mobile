@@ -4,8 +4,9 @@ class NoteDestroyResult {
   NoteDestroyResult({this.student});
 
   NoteDestroyResult.fromJson(Map<String, dynamic> json) {
-    student =
-        json['student'] != null ? Student.fromJson(json['student']) : null;
+    student = json['student'] != null
+        ? Student.fromJson(json['student'])
+        : null;
   }
 
   Map<String, dynamic> toJson() {

@@ -13,13 +13,9 @@ void main() {
   api.login();
 
   Get.put<API>(api);
-  
- 
 
   runApp(const MyApp());
 }
-
-
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -71,12 +67,11 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
-
   int _selectedIndex = 0;
 
   void _onItemTapped(int index) {
     setState(() {
-     _selectedIndex = index;
+      _selectedIndex = index;
     });
   }
 
@@ -93,9 +88,9 @@ class _MyHomePageState extends State<MyHomePage> {
             ListTile(
               title: const Text('Home'),
               // leading: Icon(Icons.indeterminate_check_box),
-                 selected: _selectedIndex == 0,
+              selected: _selectedIndex == 0,
               onTap: () {
-                   _onItemTapped(0);
+                _onItemTapped(0);
                 Navigator.pop(context);
               },
             ),
@@ -105,7 +100,7 @@ class _MyHomePageState extends State<MyHomePage> {
               leading: Icon(Icons.people),
               selected: _selectedIndex == 1,
               onTap: () async {
-              _onItemTapped(1);
+                _onItemTapped(1);
                 Navigator.pop(context);
               },
             ),
@@ -113,9 +108,9 @@ class _MyHomePageState extends State<MyHomePage> {
             ListTile(
               title: const Text('Log in'),
               leading: Icon(Icons.account_box_rounded),
-     selected: _selectedIndex == 2,
+              selected: _selectedIndex == 2,
               onTap: () async {
-               _onItemTapped(2);
+                _onItemTapped(2);
                 Navigator.pop(context);
               },
             ),
@@ -132,7 +127,7 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(titles[_selectedIndex]),
       ),
-          body: pages[_selectedIndex],
+      body: pages[_selectedIndex],
     );
   }
 }

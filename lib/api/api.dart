@@ -52,29 +52,21 @@ class API {
     );
   }
 
-
-    Future<(int, NoteDestroyResult)> noteDelete(
+  Future<(int, NoteDestroyResult)> noteDelete(
     int noteId,
     String content,
   ) async {
-    final response = await client!.delete(
-      Uri.parse("$url/notes/$noteId"),
-
-    );
+    final response = await client!.delete(Uri.parse("$url/notes/$noteId"));
     return (
       response.statusCode,
       NoteDestroyResult.fromJson(jsonDecode(response.body)),
     );
   }
 
-
-    Future<(int, NoteStoreResult)> noteEdit(
-    int noteId,
-    String content,
-  ) async {
+  Future<(int, NoteStoreResult)> noteEdit(int noteId, String content) async {
     var note = NoteSend(content: content);
     final response = await client!.post(
-       Uri.parse("$url/notes/$noteId"),
+      Uri.parse("$url/notes/$noteId"),
       body: note,
     );
     return (
@@ -82,5 +74,4 @@ class API {
       NoteStoreResult.fromJson(jsonDecode(response.body)),
     );
   }
-
 }
