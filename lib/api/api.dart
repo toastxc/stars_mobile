@@ -11,6 +11,7 @@ class API {
   String password;
   final String url;
   http_auth.BasicAuthClient? client;
+  bool loggedIn = false;
 
   API(this.url, this.username, this.password);
 
