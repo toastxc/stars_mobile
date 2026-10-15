@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
+import 'package:stars_mobile/views/home.dart';
 import 'package:stars_mobile/views/login.dart';
 import 'package:stars_mobile/views/student_list.dart';
 
 void main() {
   var api = API(
-    "http://localhost:8000/api/v1",
+    "http://10.0.2.2:8000/api/v1",
     "test@example.com",
     "Password1",
   );
@@ -83,7 +84,7 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
-  final pages = [mainPage(), StudentList(), LoginPage()];
+  final pages = [Home(), StudentList(), LoginPage()];
 
   final titles = ["Home", "Students", "Log In"];
 
