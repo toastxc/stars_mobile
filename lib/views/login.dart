@@ -19,7 +19,6 @@ class LoginPage extends StatefulWidget {
 class _LoginPageForm extends State<LoginPage> {
   var api = Get.find<API>();
 
-
   TextEditingController get username =>
       TextEditingController(text: api.username);
 
@@ -35,6 +34,24 @@ class _LoginPageForm extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    if (api.loggedIn) {
+      return Center(
+        child: Column(
+          children: [
+            Text('logged in!'),
+            FilledButton(
+              onPressed: () {
+                setState(() {
+                  api.loggedIn = false;
+                });
+              },
+              child: Text("Log Out"),
+            ),
+          ],
+        ),
+      );
+    }
+
     return Column(
       children: [
         TextFormField(
@@ -72,6 +89,8 @@ class _LoginPageForm extends State<LoginPage> {
             var result = await api.studentIndex();
             print(result.$1);
             if (result.$1 == 200) {
+              api.loggedIn = true;
+
               Navigator.push(
                 context,
                 MaterialPageRoute<void>(builder: (context) => const MyApp()),
