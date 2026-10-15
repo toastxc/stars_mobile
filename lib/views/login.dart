@@ -1,0 +1,81 @@
+// the API uses http basic_auth, where the username and password are sent with each request.
+// the app does not 'login' but this page is useful irrespective.
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:stars_mobile/api/api.dart';
+
+
+class LoginPage extends StatefulWidget {
+  const LoginPage({super.key});
+
+  @override
+  State<LoginPage> createState() => _LoginPageForm();
+
+  void initState() {}
+}
+
+class _LoginPageForm extends State<LoginPage> {
+   var api = Get.find<API>();
+  var username = TextEditingController();
+  var password = TextEditingController();
+
+  @override
+  void dispose() {
+    username.dispose();
+    password.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        TextFormField(
+          controller: username,
+          enableSuggestions: false,
+          autocorrect: false,
+          decoration: const InputDecoration(
+            border: UnderlineInputBorder(),
+            labelText: "Username",
+          ),
+        ),
+        TextFormField(
+          controller: password,
+          obscureText: true,
+          enableSuggestions: false,
+          autocorrect: false,
+          decoration: const InputDecoration(
+            border: UnderlineInputBorder(),
+            labelText: "Password",
+          ),
+        ),
+
+        FilledButton(
+          onPressed: () async {
+
+            
+          
+
+            // print(_LoginPageForm().)
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('Loading...')));
+
+            // api.username = username.text;
+            api.password = password.text;
+            api.login();
+
+            var result = await api.studentIndex();
+            if (result.$1 == 200) {
+           
+
+            }
+
+          },
+          child: Text('submit'),
+        ),
+      ],
+    );
+  }
+}

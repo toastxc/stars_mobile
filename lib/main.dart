@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
+import 'package:stars_mobile/views/login.dart';
 import 'package:stars_mobile/views/student_list.dart';
 
 void main() {
@@ -12,9 +13,13 @@ void main() {
   api.login();
 
   Get.put<API>(api);
+  
+ 
 
   runApp(const MyApp());
 }
+
+
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -66,17 +71,18 @@ class MyHomePage extends StatefulWidget {
 }
 
 class _MyHomePageState extends State<MyHomePage> {
+
   int _selectedIndex = 0;
 
   void _onItemTapped(int index) {
     setState(() {
-      _selectedIndex = index;
+     _selectedIndex = index;
     });
   }
 
-  final pages = [mainPage(), StudentList()];
+  final pages = [mainPage(), StudentList(), LoginPage()];
 
-  final titles = ["Home", "Students"];
+  final titles = ["Home", "Students", "Log In"];
 
   @override
   Widget build(BuildContext context) {
@@ -85,21 +91,31 @@ class _MyHomePageState extends State<MyHomePage> {
         child: ListView(
           children: [
             ListTile(
-              title: const Text('Main'),
+              title: const Text('Home'),
               // leading: Icon(Icons.indeterminate_check_box),
-              selected: _selectedIndex == 0,
+                 selected: _selectedIndex == 0,
               onTap: () {
-                _onItemTapped(0);
+                   _onItemTapped(0);
                 Navigator.pop(context);
               },
             ),
 
             ListTile(
               title: const Text('All Students'),
-              leading: Icon(Icons.person),
+              leading: Icon(Icons.people),
               selected: _selectedIndex == 1,
               onTap: () async {
-                _onItemTapped(1);
+              _onItemTapped(1);
+                Navigator.pop(context);
+              },
+            ),
+
+            ListTile(
+              title: const Text('Log in'),
+              leading: Icon(Icons.account_box_rounded),
+     selected: _selectedIndex == 2,
+              onTap: () async {
+               _onItemTapped(2);
                 Navigator.pop(context);
               },
             ),
@@ -116,7 +132,7 @@ class _MyHomePageState extends State<MyHomePage> {
         // the App.build method, and use it to set our appbar title.
         title: Text(titles[_selectedIndex]),
       ),
-      body: pages[_selectedIndex],
+          body: pages[_selectedIndex],
     );
   }
 }
