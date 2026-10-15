@@ -16,7 +16,6 @@ class API {
 
   http_auth.BasicAuthClient? login() {
     client = http_auth.BasicAuthClient(username, password);
-    password = "REDACTED";
     return client;
   }
 
