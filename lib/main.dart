@@ -87,46 +87,56 @@ class _MyHomePageState extends State<MyHomePage> {
 
   final titles = ["Home", "Students", "Log In"];
 
+  var drawer;
+
+  void drawerNull() {
+    if (api.loggedIn) {
+      setState(() {
+        drawer = Drawer(
+          child: ListView(
+            children: [
+              ListTile(
+                title: const Text('Home'),
+                // leading: Icon(Icons.indeterminate_check_box),
+                selected: _selectedIndex == 0,
+                onTap: () {
+                  _onItemTapped(0);
+                  Navigator.pop(context);
+                },
+              ),
+
+              ListTile(
+                title: const Text('All Students'),
+                leading: Icon(Icons.people),
+                selected: _selectedIndex == 1,
+                onTap: () async {
+                  _onItemTapped(1);
+                  Navigator.pop(context);
+                },
+              ),
+
+              ListTile(
+                title: const Text('Log in'),
+                leading: Icon(Icons.account_box_rounded),
+                selected: _selectedIndex == 2,
+                onTap: () async {
+                  _onItemTapped(2);
+                  Navigator.pop(context);
+                },
+              ),
+            ],
+          ),
+        );
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     logOut();
+    drawerNull();
     return Scaffold(
-      drawer: Drawer(
-        child: ListView(
-          children: [
-            ListTile(
-              title: const Text('Home'),
-              // leading: Icon(Icons.indeterminate_check_box),
-              selected: _selectedIndex == 0,
-              onTap: () {
-                _onItemTapped(0);
-                Navigator.pop(context);
-              },
-            ),
-
-            ListTile(
-              title: const Text('All Students'),
-              leading: Icon(Icons.people),
-              selected: _selectedIndex == 1,
-              onTap: () async {
-                _onItemTapped(1);
-                Navigator.pop(context);
-              },
-            ),
-
-            ListTile(
-              title: const Text('Log in'),
-              leading: Icon(Icons.account_box_rounded),
-              selected: _selectedIndex == 2,
-              onTap: () async {
-                _onItemTapped(2);
-                Navigator.pop(context);
-              },
-            ),
-          ],
-        ),
-      ),
-
+      drawer: drawer,
       appBar: AppBar(
         // TRY THIS: Try changing the color here to a specific color (to
         // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
