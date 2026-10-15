@@ -4,6 +4,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
+import 'package:stars_mobile/main.dart';
+import 'package:stars_mobile/views/student_list.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -16,8 +18,13 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageForm extends State<LoginPage> {
   var api = Get.find<API>();
-  var username = TextEditingController();
-  var password = TextEditingController();
+
+
+  TextEditingController get username =>
+      TextEditingController(text: api.username);
+
+  TextEditingController get password =>
+      TextEditingController(text: api.password);
 
   @override
   void dispose() {
@@ -41,6 +48,7 @@ class _LoginPageForm extends State<LoginPage> {
         ),
         TextFormField(
           controller: password,
+
           obscureText: true,
           enableSuggestions: false,
           autocorrect: false,
@@ -62,7 +70,13 @@ class _LoginPageForm extends State<LoginPage> {
             api.login();
 
             var result = await api.studentIndex();
-            if (result.$1 == 200) {}
+            print(result.$1);
+            if (result.$1 == 200) {
+              Navigator.push(
+                context,
+                MaterialPageRoute<void>(builder: (context) => const MyApp()),
+              );
+            }
           },
           child: Text('submit'),
         ),
