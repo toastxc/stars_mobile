@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
@@ -6,11 +7,12 @@ import 'package:stars_mobile/views/login.dart';
 import 'package:stars_mobile/views/student_list.dart';
 
 void main() {
-  var api = API(
-    "http://localhost:8000/api/v1",
-    "test@example.com",
-    "Password1",
-  );
+  var api = API("http://localhost:8000/api/v1", "", "");
+
+  if (kDebugMode) {
+    api = API("http://localhost:8000/api/v1", "test@example.com", "Password1");
+  }
+
   api.login();
 
   Get.put<API>(api);
