@@ -6,6 +6,7 @@ class Home extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
+
       child: Row(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -29,10 +30,10 @@ class Home extends StatelessWidget {
                 'STARS',
 
                 style: TextStyle(
-                    fontSize: 35,
-                    fontWeight: FontWeight.bold,
-                    letterSpacing: 1.0,
-                    color: Colors.black
+                  fontSize: 35,
+                  fontWeight: FontWeight.bold,
+                  letterSpacing: 1.0,
+                  color: Colors.black,
                 ),
               ),
 
@@ -40,17 +41,16 @@ class Home extends StatelessWidget {
                 'Student Tracking At Risk System',
 
                 style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: FontWeight.normal,
-                    letterSpacing: 1.5,
-                    color: Colors.black
+                  fontSize: 15,
+                  fontWeight: FontWeight.normal,
+                  letterSpacing: 1.5,
+                  color: Colors.black,
                 ),
-              )
+              ),
             ],
-          )
+          ),
         ],
       ),
     );
   }
-  
 }
