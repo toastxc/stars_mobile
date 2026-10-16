@@ -48,13 +48,13 @@ class _StudentListState extends State<StudentList> {
           itemCount: students.length,
           itemBuilder: (context, index) {
             return ListTile(
-                title: ElevatedButton(
-                  onPressed: () {
-                    print('Button Pressed: ${students[index].givenName!}');
-                    //_FetchNotes(students[index].givenName!);
-                  },
-                  child: Text('Name: ${students[index].givenName!}, Id: ${students[index].id}, Tags: ${tags[index]}.text'),
-                ),
+              title: ElevatedButton(
+                onPressed: () {
+                  print('Button Pressed: ${students[index].givenName!}');
+                  //_FetchNotes(students[index].givenName!);
+                },
+                child: Text('Name: ${students[index].givenName!}'),
+              ),
             );
           },
         ),
