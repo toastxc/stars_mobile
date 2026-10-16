@@ -1,19 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-
-//import 'package:stars_mobile/api/student/index.dart';
 import 'package:stars_mobile/api/student/show.dart';
 import '../api/api.dart';
 
 class NoteList extends StatefulWidget {
   final dynamic studentId;
-  final dynamic studentName;
 
-  const NoteList({
-    super.key,
-    required this.studentId,
-    required this.studentName,
-  });
+  const NoteList({super.key, required this.studentId});
 
   @override
   State<NoteList> createState() => _NoteListState();
@@ -23,6 +16,7 @@ class _NoteListState extends State<NoteList> {
   final api = Get.find<API>();
 
   List<Notes> notes = [];
+  Student? student;
   bool loading = true;
 
   @override
@@ -38,6 +32,7 @@ class _NoteListState extends State<NoteList> {
       if (response.$1 == 200) {
         setState(() {
           notes = response.$2.notes ?? [];
+          student = response.$2.student!;
           loading = false;
         });
       } else {
@@ -53,10 +48,11 @@ class _NoteListState extends State<NoteList> {
 
   @override
   Widget build(BuildContext context) {
+  
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.studentName),
         centerTitle: true,
       ),
     );
