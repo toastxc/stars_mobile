@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
 import 'package:stars_mobile/views/home.dart';
 import 'package:stars_mobile/views/login.dart';
+import 'package:stars_mobile/views/note_list.dart';
 import 'package:stars_mobile/views/student_list.dart';
 
 void main() {
@@ -45,6 +46,22 @@ class MyHomePage extends StatefulWidget {
 class _MyHomePageState extends State<MyHomePage> {
   var api = Get.find<API>();
 
+  var dbgNoteList = ListTile();
+
+  void onDebug() {
+    setState(() {
+      dbgNoteList = ListTile(
+        title: const Text('dbg notelist'),
+        leading: Icon(Icons.bug_report),
+        selected: _selectedIndex == 3,
+        onTap: () async {
+          _onItemTapped(3);
+          Navigator.pop(context);
+        },
+      );
+    });
+  }
+
   int _selectedIndex = 0;
 
   void _onItemTapped(int index) {
@@ -59,9 +76,9 @@ class _MyHomePageState extends State<MyHomePage> {
     }
   }
 
-  final pages = [Home(), StudentList(), LoginPage()];
+  final pages = [Home(), StudentList(), LoginPage(), NoteList(studentId: 108)];
 
-  final titles = ["Home", "Students", "Log In"];
+  final titles = ["Home", "Students", "Log In", "Student Notes"];
 
   Drawer? drawer;
 
@@ -99,6 +116,8 @@ class _MyHomePageState extends State<MyHomePage> {
                   Navigator.pop(context);
                 },
               ),
+
+              dbgNoteList,
             ],
           ),
         );
@@ -110,6 +129,9 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget build(BuildContext context) {
     logOut();
     drawerNull();
+    if (kDebugMode) {
+      onDebug();
+    }
     return Scaffold(
       drawer: drawer,
       appBar: AppBar(
