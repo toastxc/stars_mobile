@@ -61,7 +61,7 @@ class _MyHomePageState extends State<MyHomePage> {
 
   final titles = ["Home", "Students", "Log In"];
 
-  late Drawer drawer;
+  Drawer? drawer;
 
   void drawerNull() {
     if (api.loggedIn) {
