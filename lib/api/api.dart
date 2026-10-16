@@ -7,9 +7,9 @@ import 'package:stars_mobile/api/student/index.dart';
 import 'package:stars_mobile/api/student/show.dart';
 
 class API {
-  final String username;
+  String username;
   String password;
-  final String url;
+  String url;
   http_auth.BasicAuthClient? client;
   bool loggedIn = false;
 

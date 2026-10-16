@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
 import 'package:stars_mobile/main.dart';
+// import 'package:stars_mobile/mat';
 import 'package:stars_mobile/views/student_list.dart';
 
 class LoginPage extends StatefulWidget {
@@ -17,9 +18,9 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageForm extends State<LoginPage> {
-  var api = Get.find<API>();
-  late final username = TextEditingController(text: api.username);
-  late final password = TextEditingController(text: api.password);
+  final oldApi = Get.find<API>();
+  late final username = TextEditingController(text: oldApi.username);
+  late final password = TextEditingController(text: oldApi.password);
 
   @override
   void dispose() {
@@ -30,7 +31,7 @@ class _LoginPageForm extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
-    if (api.loggedIn) {
+    if (oldApi.loggedIn) {
       return Center(
         child: Column(
           children: [
@@ -38,7 +39,10 @@ class _LoginPageForm extends State<LoginPage> {
             FilledButton(
               onPressed: () {
                 setState(() {
-                  api.loggedIn = false;
+                  var newApi = oldApi;
+                  newApi.loggedIn = false;
+
+                  Get.put<API>(newApi);
                 });
               },
               child: Text("Log Out"),
@@ -73,17 +77,22 @@ class _LoginPageForm extends State<LoginPage> {
 
         FilledButton(
           onPressed: () async {
-            api.password = password.text;
-            api.login();
+            var newApi = oldApi;
+            newApi.username = username.text;
+            newApi.password = password.text;
+            newApi.login();
+
+            print(newApi.username);
 
             ScaffoldMessenger.of(
               context,
             ).showSnackBar(const SnackBar(content: Text('Loading...')));
-            var result = await api.studentIndex();
+            var result = await newApi.studentIndex();
             ScaffoldMessenger.of(context).removeCurrentSnackBar();
             print(result.$1);
             if (result.$1 == 200) {
-              api.loggedIn = true;
+              newApi.loggedIn = true;
+              Get.put<API>(newApi);
 
               Navigator.push(
                 context,
