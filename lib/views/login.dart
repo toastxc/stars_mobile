@@ -18,12 +18,8 @@ class LoginPage extends StatefulWidget {
 
 class _LoginPageForm extends State<LoginPage> {
   var api = Get.find<API>();
-
-  TextEditingController get username =>
-      TextEditingController(text: api.username);
-
-  TextEditingController get password =>
-      TextEditingController(text: api.password);
+  late final username = TextEditingController(text: api.username);
+  late final password = TextEditingController(text: api.password);
 
   @override
   void dispose() {
@@ -77,16 +73,14 @@ class _LoginPageForm extends State<LoginPage> {
 
         FilledButton(
           onPressed: () async {
-            // print(_LoginPageForm().)
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Loading...')));
-
-            // api.username = username.text;
             api.password = password.text;
             api.login();
 
+            ScaffoldMessenger.of(
+              context,
+            ).showSnackBar(const SnackBar(content: Text('Loading...')));
             var result = await api.studentIndex();
+            ScaffoldMessenger.of(context).removeCurrentSnackBar();
             print(result.$1);
             if (result.$1 == 200) {
               api.loggedIn = true;
@@ -94,6 +88,10 @@ class _LoginPageForm extends State<LoginPage> {
               Navigator.push(
                 context,
                 MaterialPageRoute<void>(builder: (context) => const MyApp()),
+              );
+            } else {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text('HTTP ERROR: ${result.$1}')),
               );
             }
           },
