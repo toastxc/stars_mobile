@@ -52,9 +52,24 @@ class _NoteListState extends State<NoteList> {
 
     return Scaffold(
       appBar: AppBar(
+        title: Text('Notes List.'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         centerTitle: true,
       ),
+      body: Center(
+        child: ListView.builder(
+          itemCount: notes.length,
+          itemBuilder: (context, index) {
+            return ListTile(
+              title: ElevatedButton(
+                onPressed: () {  
+                  print('pressed Id: ${notes[index].id}, tied to Student: ${notes[index].studentId}');
+                },
+                child: Text('Id: ${notes[index].id}, Content: ${notes[index].content}'),)
+              );
+            }
+          ),
+        )
     );
   }
 }
