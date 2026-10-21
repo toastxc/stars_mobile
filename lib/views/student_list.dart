@@ -4,8 +4,6 @@ import 'package:stars_mobile/api/student/index.dart';
 import 'package:stars_mobile/views/note_list.dart';
 import '../api/api.dart';
 
-
-
 class StudentList extends StatefulWidget {
   const StudentList({super.key});
 
@@ -50,32 +48,30 @@ class _StudentListState extends State<StudentList> {
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         actions: [
-          IconButton(onPressed: () {
+          IconButton(onPressed: () {}, icon: Icon(Icons.sort)),
 
-          }, 
-          icon: Icon(Icons.sort)
-          ),
-
-          IconButton(onPressed: () {
-
-          }, 
-          icon: Icon(Icons.filter_list)
-          ),
+          IconButton(onPressed: () {}, icon: Icon(Icons.filter_list)),
         ],
-        
       ),
       body: Center(
         child: ListView.builder(
           itemCount: students.length,
           itemBuilder: (context, index) {
             return ListTile(
-                title: ElevatedButton(
-                  onPressed: () {
-                     Navigator.push(context, MaterialPageRoute(builder: (context) => (NoteList(studentId: students[index].id)
-                    )));
-                  },
-                  child: Text('Name: ${students[index].givenName!}, Tags: ${students[index].tags}'),
+              title: ElevatedButton(
+                onPressed: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) =>
+                          (NoteList(studentId: students[index].id)),
+                    ),
+                  );
+                },
+                child: Text(
+                  'Name: ${students[index].givenName!}, Tags: ${students[index].tags}',
                 ),
+              ),
             );
           },
         ),
