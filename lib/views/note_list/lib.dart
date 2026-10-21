@@ -118,7 +118,43 @@ class _NoteListState extends State<NoteList> {
     );
   }
 
-  final menu = ["delete"];
+  Future<void> _dialogEdit(BuildContext context, Notes note, API api) {
+    late final text = TextEditingController(text: note.content!);
+
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Edit Note'),
+          content: TextFormField(
+            maxLines: null,
+            controller: text,
+            enableSuggestions: false,
+            autocorrect: false,
+            decoration: const InputDecoration(border: UnderlineInputBorder()),
+          ),
+          actions: <Widget>[
+            TextButton(
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
+              child: const Text('Submit'),
+              onPressed: () async {
+                Navigator.of(context).pop();
+                print(text.text);
+
+                var res = await api.noteEdit(note.id!, text.text);
+                print(res.$1);
+                await fetchNotes();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  final menu = ["delete", "edit"];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -156,13 +192,15 @@ class _NoteListState extends State<NoteList> {
                       );
                     },
                 menuChildren: List<MenuItemButton>.generate(
-                  1,
+                  2,
                   (int index) => MenuItemButton(
                     onPressed: () {
                       switch (index) {
                         case 0:
                           _dialogDelete(context, note, api);
                           break;
+                        case 1:
+                          _dialogEdit(context, note, api);
 
                         default:
                           break;
