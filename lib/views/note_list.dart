@@ -20,6 +20,7 @@ class _NoteListState extends State<NoteList> {
   Student? student;
   bool loading = true;
   Map<int, String> lecturers = {};
+  int? myId;
 
   @override
   void initState() {
@@ -30,23 +31,37 @@ class _NoteListState extends State<NoteList> {
   Future<void> builder() async {
     await fetchNotes();
     await fetchLecturers();
+    await fetchSelf();
+
     setState(() {});
   }
 
+   Future<void> fetchSelf() async { 
+     try {
+    
+      final response = await api.whoami();
+
+     
+      if (response.$1 == 200) {
+        setState(() {
+          myId = response.$2;
+        });
+      } else {
+        throw Exception('Failed to load whoami: ${response.$1}');
+      }
+    } catch (e) {
+      throw Exception("$e");
+    }
+   }
+
   Future<void> fetchLecturers() async {
     try {
-      print("does it run at all?");
-
       final List<int> ids = notes.map((a) => a.lecturerId!).toSet().toList();
-      print("ids: $ids");
 
       final response = await api.lecturersGet(ids);
 
-      print("post request");
-
       if (!mounted) return;
       if (response.$1 == 200) {
-        print("sucess");
         setState(() {
           lecturers = Map.fromEntries(
             response.$2.users!.map((value) => MapEntry(value.id!, value.name!)),
@@ -55,17 +70,10 @@ class _NoteListState extends State<NoteList> {
           loading = false;
         });
       } else {
-        print("ERROR ${response.$1}");
-
-        throw Exception('Failed to load notes: ${response.$1}');
+        throw Exception('Failed to load lecturers: ${response.$1}');
       }
     } catch (e) {
       throw Exception("$e");
-
-      if (!mounted) return;
-      setState(() {
-        loading = false;
-      });
     }
   }
 
@@ -89,8 +97,6 @@ class _NoteListState extends State<NoteList> {
 
   @override
   Widget build(BuildContext context) {
-    print(lecturers);
-
     return Scaffold(
       appBar: AppBar(
         title: Text('Notes List'),
@@ -104,8 +110,8 @@ class _NoteListState extends State<NoteList> {
             final note = notes[index];
 
             Icon? trailing;
-            var color;
-            if (index % 2 == 0) {
+            Color? color;
+            if (note.lecturerId == myId) {
               trailing = Icon(Icons.more_vert);
               color = Theme.of(context).colorScheme.primaryContainer;
             }
