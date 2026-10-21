@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:stars_mobile/api/lecturer/query.dart';
 import 'package:stars_mobile/api/student/show.dart';
-import '../api/api.dart';
+import '../../api/api.dart';
 
 class NoteList extends StatefulWidget {
   final dynamic studentId;
@@ -36,12 +35,10 @@ class _NoteListState extends State<NoteList> {
     setState(() {});
   }
 
-   Future<void> fetchSelf() async { 
-     try {
-    
+  Future<void> fetchSelf() async {
+    try {
       final response = await api.whoami();
 
-     
       if (response.$1 == 200) {
         setState(() {
           myId = response.$2;
@@ -52,7 +49,7 @@ class _NoteListState extends State<NoteList> {
     } catch (e) {
       throw Exception("$e");
     }
-   }
+  }
 
   Future<void> fetchLecturers() async {
     try {
@@ -95,6 +92,33 @@ class _NoteListState extends State<NoteList> {
     }
   }
 
+  // ----------------------- DIALOGS -----------------------
+  Future<void> _dialogDelete(BuildContext context, Notes note, API api) {
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Delete Note'),
+          content: const Text('are you sure? this cannot be undone'),
+          actions: <Widget>[
+            TextButton(
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
+              child: const Text('Delete'),
+              onPressed: () async {
+                Navigator.of(context).pop();
+                api.noteDelete(note.id!);
+                await fetchNotes();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  final menu = ["delete"];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -109,10 +133,46 @@ class _NoteListState extends State<NoteList> {
           itemBuilder: (context, index) {
             final note = notes[index];
 
-            Icon? trailing;
+            MenuAnchor? trailing;
             Color? color;
             if (note.lecturerId == myId) {
-              trailing = Icon(Icons.more_vert);
+              trailing = MenuAnchor(
+                builder:
+                    (
+                      BuildContext context,
+                      MenuController controller,
+                      Widget? child,
+                    ) {
+                      return IconButton(
+                        onPressed: () {
+                          if (controller.isOpen) {
+                            controller.close();
+                          } else {
+                            controller.open();
+                          }
+                        },
+                        icon: const Icon(Icons.more_vert),
+                        tooltip: 'Show menu',
+                      );
+                    },
+                menuChildren: List<MenuItemButton>.generate(
+                  1,
+                  (int index) => MenuItemButton(
+                    onPressed: () {
+                      switch (index) {
+                        case 0:
+                          _dialogDelete(context, note, api);
+                          break;
+
+                        default:
+                          break;
+                      }
+                    },
+                    child: Text(menu[index]),
+                  ),
+                ),
+              );
+
               color = Theme.of(context).colorScheme.primaryContainer;
             }
 
@@ -128,7 +188,6 @@ class _NoteListState extends State<NoteList> {
               child: ListTile(
                 title: Text(title),
                 subtitle: Text(note.content!.toString()),
-                // isThreeLine: true,
                 trailing: trailing,
                 tileColor: color,
               ),

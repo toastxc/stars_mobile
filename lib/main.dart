@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
 import 'package:stars_mobile/views/home.dart';
 import 'package:stars_mobile/views/login.dart';
-import 'package:stars_mobile/views/note_list.dart';
+import 'package:stars_mobile/views/note_list/lib.dart';
 import 'package:stars_mobile/views/student_list.dart';
 
 void main() {

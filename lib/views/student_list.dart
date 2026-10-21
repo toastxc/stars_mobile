@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:stars_mobile/api/student/index.dart';
-import 'package:stars_mobile/views/note_list.dart';
+import 'package:stars_mobile/views/note_list/lib.dart';
 import '../api/api.dart';
 
 class StudentList extends StatefulWidget {
