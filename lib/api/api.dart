@@ -4,6 +4,7 @@ import 'package:http_auth/http_auth.dart' as http_auth;
 import 'package:stars_mobile/api/lecturer/query.dart';
 import 'package:stars_mobile/api/lecturer/whoami.dart';
 import 'package:stars_mobile/api/note/destroy.dart';
+import 'package:stars_mobile/api/note/edit.dart';
 import 'package:stars_mobile/api/note/store.dart';
 import 'package:stars_mobile/api/student/index.dart';
 import 'package:stars_mobile/api/student/show.dart';
@@ -43,10 +44,9 @@ class API {
     int studentId,
     String content,
   ) async {
-    var note = NoteSend(content: content);
     final response = await client!.post(
       Uri.parse("$url/notes?student_id=$studentId"),
-      body: note,
+      body: NoteEditBody(content: content).toJson(),
     );
     return (
       response.statusCode,
@@ -63,10 +63,9 @@ class API {
   }
 
   Future<(int, NoteStoreResult)> noteEdit(int noteId, String content) async {
-    var note = NoteSend(content: content);
-    final response = await client!.post(
+    final response = await client!.put(
       Uri.parse("$url/notes/$noteId"),
-      body: note,
+      body: NoteEditBody(content: content).toJson(),
     );
     return (
       response.statusCode,

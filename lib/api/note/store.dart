@@ -1,8 +1,3 @@
-class NoteSend {
-  String content;
-  NoteSend({required this.content});
-}
-
 class NoteStoreResult {
   Note? note;
 
