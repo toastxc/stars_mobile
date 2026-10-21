@@ -154,10 +154,51 @@ class _NoteListState extends State<NoteList> {
     );
   }
 
+  Future<void> _dialogCreate(BuildContext context, API api) {
+    late final text = TextEditingController(text: "");
+
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('New Note'),
+          content: TextFormField(
+            maxLines: null,
+            controller: text,
+            enableSuggestions: false,
+            autocorrect: false,
+            decoration: const InputDecoration(border: UnderlineInputBorder()),
+          ),
+          actions: <Widget>[
+            TextButton(
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
+              child: const Text('Submit'),
+              onPressed: () async {
+                Navigator.of(context).pop();
+
+                await api.noteStore(student!.id!, text.text);
+
+                await fetchNotes();
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   final menu = ["delete", "edit"];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      floatingActionButton: FloatingActionButton(
+        onPressed: () {
+          _dialogCreate(context, api);
+        },
+        child: Icon(Icons.create),
+      ),
       appBar: AppBar(
         title: Text('Notes List'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
