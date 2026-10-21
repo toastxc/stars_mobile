@@ -48,11 +48,31 @@ class _NoteListState extends State<NoteList> {
 
   @override
   Widget build(BuildContext context) {
-  
+    // return Scaffold(
+    //   appBar: AppBar(
+    //     title: Text('Notes List.'),
+    //     backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+    //     centerTitle: true,
+    //   ),
+    //   body: Center(
+    //     child: ListView.builder(
+    //       itemCount: notes.length,
+    //       itemBuilder: (context, index) {
+    //         return ListTile(
+    //           title: ElevatedButton(
+    //             onPressed: () {
+    //               // print('pressed Id: ${notes[index].id}, tied to Student: ${notes[index].studentId}');
+    //             },
+    //             child: Text('Id: ${notes[index].id}, Content: ${notes[index].content}'),)
+    //           );
+    //         }
+    //       ),
+    //     )
+    // );
 
     return Scaffold(
       appBar: AppBar(
-        title: Text('Notes List.'),
+        title: Text('Notes List'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         centerTitle: true,
       ),
@@ -60,16 +80,27 @@ class _NoteListState extends State<NoteList> {
         child: ListView.builder(
           itemCount: notes.length,
           itemBuilder: (context, index) {
-            return ListTile(
-              title: ElevatedButton(
-                onPressed: () {  
-                  print('pressed Id: ${notes[index].id}, tied to Student: ${notes[index].studentId}');
-                },
-                child: Text('Id: ${notes[index].id}, Content: ${notes[index].content}'),)
-              );
+            final note = notes[index];
+
+            
+
+            // TODO REPLACE WITH note.id == api.id
+            Icon? trailing;
+            if (index % 2 == 0) {
+              trailing = Icon(Icons.more_vert);
             }
-          ),
-        )
+
+            return Card(
+              child: ListTile(
+                title: Text(note.lecturerId!.toString()),
+                subtitle: Text(note.content!.toString()),
+                isThreeLine: true,
+                trailing: trailing,
+              ),
+            );
+          },
+        ),
+      ),
     );
   }
 }
