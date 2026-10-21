@@ -54,10 +54,7 @@ class API {
     );
   }
 
-  Future<(int, NoteDestroyResult)> noteDelete(
-    int noteId,
-    String content,
-  ) async {
+  Future<(int, NoteDestroyResult)> noteDelete(int noteId) async {
     final response = await client!.delete(Uri.parse("$url/notes/$noteId"));
     return (
       response.statusCode,
