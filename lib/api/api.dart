@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:http_auth/http_auth.dart' as http_auth;
+import 'package:stars_mobile/api/lecturer/query.dart';
 import 'package:stars_mobile/api/note/destroy.dart';
 import 'package:stars_mobile/api/note/store.dart';
 import 'package:stars_mobile/api/student/index.dart';
@@ -72,6 +73,25 @@ class API {
     return (
       response.statusCode,
       NoteStoreResult.fromJson(jsonDecode(response.body)),
+    );
+  }
+
+  Future<(int, LectuerersResult)> lecturersGet(List<int> list) async {
+    final query = (jsonEncode(list));
+
+    final uri = "$url/lecturers?query=$query";
+
+    try {
+      final response = await client!.get(Uri.parse(uri));
+    } catch (e) {
+      print(e);
+    }
+
+    final response = await client!.get(Uri.parse(uri));
+
+    return (
+      response.statusCode,
+      LectuerersResult.fromJson(jsonDecode(response.body)),
     );
   }
 }
