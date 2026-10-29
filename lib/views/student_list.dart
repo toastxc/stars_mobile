@@ -15,14 +15,20 @@ class StudentList extends StatefulWidget {
 
 class _StudentListState extends State<StudentList> {
   final api = Get.find<API>();
+  final TextEditingController _searchandfilter = TextEditingController();
 
   List<Students> students = [];
   List<Tags> tags = [];
+
+  List<Students> _filteredStudents = [];
+  bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
     fetchStudents();
+    _filteredStudents = students;
+    _searchandfilter.addListener(_performSearch);
   }
 
   Future<void> fetchStudents() async {
@@ -39,85 +45,135 @@ class _StudentListState extends State<StudentList> {
   }
 
   @override
+  void dispose() {
+    _searchandfilter.dispose();
+    super.dispose();
+  }
+
+  Future<void> _performSearch() async {
+    setState(() {
+      _isLoading = true;
+    });
+
+    await fetchStudents();
+
+    final searchQuery = _searchandfilter.text.toLowerCase();
+
+    setState(() {
+      _filteredStudents = students
+          .where(
+            (students) => 
+              students.givenName!.toLowerCase().contains(searchQuery) ||
+              students.id!.toString().toLowerCase().contains(searchQuery)
+          )
+          .toList(growable: true);
+
+      _isLoading = false;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // todo for future use, sorting, etc
-      // appBar: AppBar(
-      //   backgroundColor: Colors.white12,
-      // ),
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: TextField(
+          controller: _searchandfilter,
+          style: const TextStyle(color: Color.fromARGB(181, 255, 255, 255)),
+          cursorColor: Colors.white,
+          decoration: const InputDecoration(
+            hintText: '...Search...',
+            hintStyle: TextStyle(color: Colors.white54),
+          ),
+        ),
         actions: [
           PopupMenuButton<String>(
             onSelected: (String value) {
+              final student = _filteredStudents;
+
               if (value == 'sort_name_AZ') {
                 setState(() {
-                  students.sort((a, b) => a.givenName!.compareTo(b.givenName!),);
+                  student.sort((a, b) => a.givenName!.compareTo(b.givenName!));
                 });
               }
 
               if (value == 'sort_name_ZA') {
                 setState(() {
-                  students.sort((a, b) => b.givenName!.compareTo(a.givenName!),);
+                  student.sort((a, b) => b.givenName!.compareTo(a.givenName!));
                 });
               }
 
               if (value == 'sort_id_asc') {
                 setState(() {
-                  students.sort((a, b) => a.id!.compareTo(b.id!),);
+                  student.sort((a, b) => a.id!.compareTo(b.id!));
                 });
               }
 
               if (value == 'sort_id_desc') {
                 setState(() {
-                  students.sort((a, b) => b.id!.compareTo(a.id!),);
+                  student.sort((a, b) => b.id!.compareTo(a.id!));
                 });
               }
             },
             itemBuilder: (BuildContext context) => [
-               PopupMenuItem<String>(
-                  value: 'sort_name_AZ',
-                  child: Text('Sort by name (A-Z)'),
-                ),
-                PopupMenuItem<String>(
-                  value: 'sort_name_ZA',
-                  child: Text('Sort by name (Z-A)'),
-                ),
-                PopupMenuItem<String>(
-                  value: 'sort_id_asc',
-                  child: Text('Sort by Id (Ascending)'),
-                ),
-                PopupMenuItem<String>(
-                  value: 'sort_id_desc',
-                  child: Text('Sort by Id (Descending)'),
-                ),
-            ]
-          )
+              PopupMenuItem<String>(
+                value: 'sort_name_AZ',
+                child: Text('Sort by name (A-Z)'),
+              ),
+              PopupMenuItem<String>(
+                value: 'sort_name_ZA',
+                child: Text('Sort by name (Z-A)'),
+              ),
+              PopupMenuItem<String>(
+                value: 'sort_id_asc',
+                child: Text('Sort by Id (Ascending)'),
+              ),
+              PopupMenuItem<String>(
+                value: 'sort_id_desc',
+                child: Text('Sort by Id (Descending)'),
+              ),
+            ],
+          ),
         ],
       ),
-      body: Center(
-        child: ListView.builder(
-          itemCount: students.length,
-          itemBuilder: (context, index) {
-            return ListTile(
-              title: ElevatedButton(
-                onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (context) =>
-                          (NoteList(studentId: students[index].id)),
+      body: _isLoading
+          ? const Center(
+              child: CircularProgressIndicator(color: Colors.blueGrey),
+            )
+          : ListView.builder(
+              itemCount: _filteredStudents.length,
+              itemBuilder: (context, index) {
+                final student = _filteredStudents[index];
+
+                return Center(
+                  child: ListTile(
+                    title: Card(
+                      elevation: 10,
+                      child: SizedBox(
+                        width: 200,
+                        height: 25,
+                        child: GestureDetector(
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    (NoteList(studentId: student.id)),
+                              ),
+                            );
+                          },
+                          child: Text(
+                            'Name: ${student.givenName!} ${student.familyName!}, Id: ${student.id!}, Tags: ${student.tags!}',
+                            style: TextStyle(fontSize: 18),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                      ),
                     ),
-                  );
-                },
-                child: Text(
-                  'Name: ${students[index].givenName!}, Tags: ${students[index].tags}',
-                ),
-              ),
-            );
-          },
-        ),
-      ),
+                  ),
+                );
+              },
+            ),
     );
   }
 }

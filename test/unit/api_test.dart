@@ -39,7 +39,7 @@ void main() {
     expect(editResponse.$2.note!.content, 'updated note');
 
     // DELETE
-    final deleteResponse = await api.noteDelete(newNoteId, '');
+    final deleteResponse = await api.noteDelete(newNoteId);
     expect(deleteResponse.$1, 200);
   });
 }

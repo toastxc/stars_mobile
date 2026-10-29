@@ -51,63 +51,114 @@ class _LoginPageForm extends State<LoginPage> {
       );
     }
 
-    return Column(
-      children: [
-        TextFormField(
-          controller: username,
-          enableSuggestions: false,
-          autocorrect: false,
-          decoration: const InputDecoration(
-            border: UnderlineInputBorder(),
-            labelText: "Username",
+    return Container(
+        decoration: BoxDecoration(
+            border: Border.all(
+              width: 0.75
+            ),
+            borderRadius: BorderRadius.all(
+              Radius.circular(10.0) 
+            ),
+            color: Color.fromARGB(89, 211, 143, 230),
           ),
-        ),
-        TextFormField(
-          controller: password,
+        alignment: AlignmentGeometry.center,
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Center(
+              child: Text(
+                style: TextStyle(
+                  fontSize: 30,
+                  fontWeight: FontWeight(400),
+                ),
+              'Welcome.')
+            ),
 
-          obscureText: true,
-          enableSuggestions: false,
-          autocorrect: false,
-          decoration: const InputDecoration(
-            border: UnderlineInputBorder(),
-            labelText: "Password",
-          ),
-        ),
+            Center(
+              child: Text(
+                style: TextStyle(
+                  fontSize: 12,
+                  fontWeight: FontWeight(400)
+                ),
+              '')
+            ),
 
-        FilledButton(
-          onPressed: () async {
-            var newApi = oldApi;
-            newApi.username = username.text;
-            newApi.password = password.text;
-            newApi.login();
+            Center(
+              child: Text(
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight(400)
+                ),
+              'Please, enter details below.')
+            ),
 
-            print(newApi.username);
+            Center(
+              child: Card(
+                elevation: 5,
+                child: TextFormField(
+                  controller: username,
+                  enableSuggestions: false,
+                  autocorrect: false,
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                    labelText: "Username",
+                  ),
+                ),
+              ),
+            ),
 
-            ScaffoldMessenger.of(
-              context,
-            ).showSnackBar(const SnackBar(content: Text('Loading...')));
-            var result = await newApi.studentIndex();
-            ScaffoldMessenger.of(context).removeCurrentSnackBar();
-            if (kDebugMode) {
-              print(result.$1);
-            }
-            if (result.$1 == 200) {
-              newApi.loggedIn = true;
-              Get.put<API>(newApi);
+            Center(
+              child: Card(
+                elevation: 5,
+                child: TextFormField(
+                  controller: password,
+                  obscureText: true,
+                  enableSuggestions: false,
+                  autocorrect: false,
+                  decoration: const InputDecoration(
+                    border: InputBorder.none,
+                    labelText: "Password",
+                  ),
+                ),
+              ),
+            ),
 
-              Navigator.push(
-                context,
-                MaterialPageRoute<void>(builder: (context) => const MyApp()),
-              );
-            } else {
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text('HTTP ERROR: ${result.$1}')),
-              );
-            }
-          },
-          child: Text('submit'),
-        ),
-      ],
-    );
+            FilledButton(
+              onPressed: () async {
+                var newApi = oldApi;
+                newApi.username = username.text;
+                newApi.password = password.text;
+                newApi.login();
+
+                print(newApi.username);
+
+                  ScaffoldMessenger.of(
+                    context,
+                  ).showSnackBar(const SnackBar(content: Text('Loading...')));
+                  var result = await newApi.studentIndex();
+                  ScaffoldMessenger.of(context).removeCurrentSnackBar();
+                  if (kDebugMode) {
+                    print(result.$1);
+                  }
+                  if (result.$1 == 200) {
+                    newApi.loggedIn = true;
+                    Get.put<API>(newApi);
+
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute<void>(builder: (context) => const MyApp()),
+                    );
+                  } else {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text('HTTP ERROR: ${result.$1}')),
+                    );
+                  }
+                },
+                child: Text('submit'),
+            ), 
+          ],
+        )
+      );
   }
 }
