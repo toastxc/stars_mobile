@@ -62,9 +62,10 @@ class _StudentListState extends State<StudentList> {
     setState(() {
       _filteredStudents = students
           .where(
-            (students) => 
-              students.givenName!.toLowerCase().contains(searchQuery) ||
-              students.id!.toString().toLowerCase().contains(searchQuery)
+            (students) =>
+                students.givenName!.toLowerCase().contains(searchQuery) ||
+                students.familyName!.toLowerCase().contains(searchQuery) ||
+                students.id!.toString().toLowerCase().contains(searchQuery),
           )
           .toList(growable: true);
 
@@ -91,15 +92,27 @@ class _StudentListState extends State<StudentList> {
             onSelected: (String value) {
               final student = _filteredStudents;
 
-              if (value == 'sort_name_AZ') {
+              if (value == 'sort_given_name_AZ') {
                 setState(() {
                   student.sort((a, b) => a.givenName!.compareTo(b.givenName!));
                 });
               }
 
-              if (value == 'sort_name_ZA') {
+              if (value == 'sort_given_name_ZA') {
                 setState(() {
                   student.sort((a, b) => b.givenName!.compareTo(a.givenName!));
+                });
+              }
+
+              if (value == 'sort_last_name_AZ') {
+                setState(() {
+                  student.sort((a, b) => a.familyName!.compareTo(b.givenName!));
+                });
+              }
+
+              if (value == 'sort_last_name_ZA') {
+                setState(() {
+                  student.sort((a, b) => b.familyName!.compareTo(a.givenName!));
                 });
               }
 
@@ -117,12 +130,20 @@ class _StudentListState extends State<StudentList> {
             },
             itemBuilder: (BuildContext context) => [
               PopupMenuItem<String>(
-                value: 'sort_name_AZ',
-                child: Text('Sort by name (A-Z)'),
+                value: 'sort_given_name_AZ',
+                child: Text('Sort by given name (A-Z)'),
               ),
               PopupMenuItem<String>(
-                value: 'sort_name_ZA',
-                child: Text('Sort by name (Z-A)'),
+                value: 'sort_given_name_ZA',
+                child: Text('Sort by given name (Z-A)'),
+              ),
+              PopupMenuItem<String>(
+                value: 'sort_last_name_AZ',
+                child: Text('Sort by family name (A-Z)'),
+              ),
+              PopupMenuItem<String>(
+                value: 'sort_last_name_ZA',
+                child: Text('Sort by family name (Z-A)'),
               ),
               PopupMenuItem<String>(
                 value: 'sort_id_asc',
@@ -148,7 +169,7 @@ class _StudentListState extends State<StudentList> {
                 return Center(
                   child: ListTile(
                     title: Card(
-                      elevation: 10,
+                      elevation: 2,
                       child: SizedBox(
                         width: 200,
                         height: 25,
