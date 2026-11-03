@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:stars_mobile/api/student/index.dart';
 import 'package:stars_mobile/views/note_list/lib.dart';
 import '../api/api.dart';
+import 'package:hexcolorconvert/hexcolor.dart';
 
 class StudentList extends StatefulWidget {
   const StudentList({super.key});
@@ -115,18 +116,6 @@ class _StudentListState extends State<StudentList> {
                   student.sort((a, b) => b.familyName!.compareTo(a.givenName!));
                 });
               }
-
-              if (value == 'sort_id_asc') {
-                setState(() {
-                  student.sort((a, b) => a.id!.compareTo(b.id!));
-                });
-              }
-
-              if (value == 'sort_id_desc') {
-                setState(() {
-                  student.sort((a, b) => b.id!.compareTo(a.id!));
-                });
-              }
             },
             itemBuilder: (BuildContext context) => [
               PopupMenuItem<String>(
@@ -166,33 +155,91 @@ class _StudentListState extends State<StudentList> {
               itemBuilder: (context, index) {
                 final student = _filteredStudents[index];
 
-                return Center(
-                  child: ListTile(
-                    title: Card(
-                      elevation: 2,
-                      child: SizedBox(
-                        width: 200,
-                        height: 25,
-                        child: GestureDetector(
-                          onTap: () {
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
+                if (student.tags != null && student.tags!.isNotEmpty) {
+                  return Center(
+                    child: ListTile(
+                      title: Card(
+                        elevation: 2,
+                        child: SizedBox(
+                          width: 200,
+                          height: 75,
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
                                     (NoteList(studentId: student.id)),
-                              ),
-                            );
-                          },
-                          child: Text(
-                            'Name: ${student.givenName!} ${student.familyName!}, Id: ${student.id!}, Tags: ${student.tags!}',
-                            style: TextStyle(fontSize: 18),
-                            textAlign: TextAlign.center,
+                                ),
+                              );
+                            },
+                          
+                            child: Column(
+                              children: [
+                                Text(
+                                  'Name: ${student.givenName!} ${student.familyName!}, Id: ${student.id!}',
+                                  style: TextStyle(fontSize: 18),
+                                  textAlign: TextAlign.center,
+                                ),
+                              
+                                Card(
+                                  elevation: 2,
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(9.0),
+                                      color: 
+                                        student.tags!
+                                          .map((id)=>tags
+                                          .firstWhere((tag) => tag.id == id).color).join(' ,').toColor()
+                                        ), 
+                                      child: SizedBox(
+                                        width: 150,
+                                        height: 25,
+                                        child: Text(
+                                          'Tags: ${student.tags!
+                                            .map((id)=>tags
+                                            .firstWhere((tag) => tag.id == id).text).join(' ,')}'
+                                        ),
+                                      ),
+                                    )
+                                  ),
+                              ]
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ),
-                );
+                    )
+                  );
+                } else {
+                      return Center(
+                        child: ListTile(
+                          title: Card(
+                            elevation: 2,
+                            child: SizedBox(
+                              width: 100,
+                              height: 75,
+                              child: GestureDetector(
+                                onTap: () {
+                                  Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (context) =>
+                                        (NoteList(studentId: student.id)),
+                                    ),
+                                  );
+                                },
+                          
+                                  child: Text(
+                                      'Name: ${student.givenName!} ${student.familyName!}, Id: ${student.id!}',
+                                      style: TextStyle(fontSize: 18),
+                                      textAlign: TextAlign.center,
+                                    ),
+                              ),
+                            ),
+                          ),
+                        )
+                      );
+                }
               },
             ),
     );

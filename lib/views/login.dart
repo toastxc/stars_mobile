@@ -35,88 +35,98 @@ class _LoginPageForm extends State<LoginPage> {
       return Scaffold(
         body: Align(
           alignment: Alignment.center,
-            child: Container(
-              width: 450,
-              height: 350,
-              decoration: BoxDecoration(
-                border: Border.all(width: 0.75),
-                borderRadius: BorderRadius.all(Radius.circular(10.0)),
-                 gradient: LinearGradient(colors: [
+          child: Container(
+            width: 450,
+            height: 350,
+            decoration: BoxDecoration(
+              border: Border.all(width: 0.75),
+              borderRadius: BorderRadius.all(Radius.circular(10.0)),
+              gradient: LinearGradient(
+                colors: [
                   Color.fromARGB(86, 143, 97, 156),
-                  Color.fromARGB(200, 184, 120, 201)
-                ]),
+                  Color.fromARGB(200, 184, 120, 201),
+                ],
               ),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Color.fromARGB(86, 143, 97, 156),
-                  borderRadius: BorderRadius.circular(9.0),
-                ),
-                child: Center(
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        style: TextStyle(fontSize: 24, fontWeight: FontWeight(400)),
-                        'You are currently logged in!',
+            ),
+            child: Container(
+              decoration: BoxDecoration(
+                color: Color.fromARGB(86, 143, 97, 156),
+                borderRadius: BorderRadius.circular(9.0),
+              ),
+              child: Center(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Text(
+                      style: TextStyle(
+                        fontSize: 24,
+                        fontWeight: FontWeight(400),
                       ),
+                      'You are currently logged in!',
+                    ),
 
-                      Center(
-                        child: Text(
-                          style: TextStyle(fontSize: 12, fontWeight: FontWeight(400)),
-                          '',
+                    Center(
+                      child: Text(
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight(400),
                         ),
+                        '',
                       ),
+                    ),
 
-                      FilledButton(
-                        onPressed: () {
-                          setState(() {
-                            var newApi = oldApi;
-                            newApi.loggedIn = false;
+                    FilledButton(
+                      onPressed: () {
+                        setState(() {
+                          var newApi = oldApi;
+                          newApi.loggedIn = false;
 
-                            Get.put<API>(newApi);
-                          });
-                        },
-                        child: Text("Log Out"),
-                      ),
-                    ],
-                  ),
+                          Get.put<API>(newApi);
+                        });
+                      },
+                      child: Text("Log Out"),
+                    ),
+                  ],
                 ),
-              )
-            )
-          )
+              ),
+            ),
+          ),
+        ),
       );
     }
 
     return Scaffold(
       body: Align(
         alignment: Alignment.center,
-        child:Container(
-            width: 450,
-            height: 350,
-            decoration: BoxDecoration(
-              border: Border.all(width: 0.75),
-              borderRadius: BorderRadius.all(Radius.circular(10.0)),
-              gradient: LinearGradient(colors: [
+        child: Container(
+          width: 450,
+          height: 350,
+          decoration: BoxDecoration(
+            border: Border.all(width: 0.75),
+            borderRadius: BorderRadius.all(Radius.circular(10.0)),
+            gradient: LinearGradient(
+              colors: [
                 Color.fromARGB(86, 143, 97, 156),
-                Color.fromARGB(200, 184, 120, 201)
-              ]),
+                Color.fromARGB(200, 184, 120, 201),
+              ],
             ),
-             child: Container(
-                decoration: BoxDecoration(
-                  color: Color.fromARGB(86, 143, 97, 156),
-                  borderRadius: BorderRadius.circular(9.0),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Center(
-                      child: Text(
-                        style: TextStyle(fontSize: 30, fontWeight: FontWeight(400)),
-                      'Welcome.',
-                    ),
+          ),
+          child: Container(
+            decoration: BoxDecoration(
+              color: Color.fromARGB(86, 143, 97, 156),
+              borderRadius: BorderRadius.circular(9.0),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Center(
+                  child: Text(
+                    style: TextStyle(fontSize: 30, fontWeight: FontWeight(400)),
+                    'Welcome.',
                   ),
+                ),
 
                 Center(
                   child: Text(
@@ -133,35 +143,35 @@ class _LoginPageForm extends State<LoginPage> {
                 ),
 
                 Center(
-                    child: Card(
-                      elevation: 2,
-                      child: TextFormField(
-                        controller: username,
-                        enableSuggestions: false,
-                        autocorrect: false,
-                        decoration: const InputDecoration(
-                          border: InputBorder.none,
-                          labelText: "Username",
-                        ),
+                  child: Card(
+                    elevation: 2,
+                    child: TextFormField(
+                      controller: username,
+                      enableSuggestions: false,
+                      autocorrect: false,
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        labelText: "Username",
                       ),
                     ),
                   ),
+                ),
 
                 Center(
                   child: Card(
-                      elevation: 2,
-                      child: TextFormField(
-                        controller: password,
-                        obscureText: true,
-                        enableSuggestions: false,
-                        autocorrect: false,
-                        decoration: const InputDecoration(
-                          border: InputBorder.none,
-                          labelText: "Password",
-                        ),
+                    elevation: 2,
+                    child: TextFormField(
+                      controller: password,
+                      obscureText: true,
+                      enableSuggestions: false,
+                      autocorrect: false,
+                      decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        labelText: "Password",
                       ),
                     ),
                   ),
+                ),
 
                 FilledButton(
                   onPressed: () async {
@@ -186,7 +196,9 @@ class _LoginPageForm extends State<LoginPage> {
 
                       Navigator.push(
                         context,
-                        MaterialPageRoute<void>(builder: (context) => const MyApp()),
+                        MaterialPageRoute<void>(
+                          builder: (context) => const MyApp(),
+                        ),
                       );
                     } else {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -198,9 +210,9 @@ class _LoginPageForm extends State<LoginPage> {
                 ),
               ],
             ),
-          )
+          ),
         ),
-      )
+      ),
     );
   }
 }

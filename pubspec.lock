@@ -99,6 +99,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "4.7.3"
+  hexcolorconvert:
+    dependency: "direct main"
+    description:
+      name: hexcolorconvert
+      sha256: "77150e2e00d04f80fbbcd6aa6053228c4d47bf5c0c70788e68e76dd5831cf122"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.0.1"
   http:
     dependency: "direct main"
     description:
