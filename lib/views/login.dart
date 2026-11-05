@@ -61,7 +61,7 @@ class _LoginPageForm extends State<LoginPage> {
                     Text(
                       style: TextStyle(
                         fontSize: 24,
-                        fontWeight: FontWeight(400),
+                        fontWeight:  FontWeight.w400,
                       ),
                       'You are currently logged in!',
                     ),
@@ -70,7 +70,7 @@ class _LoginPageForm extends State<LoginPage> {
                       child: Text(
                         style: TextStyle(
                           fontSize: 12,
-                          fontWeight: FontWeight(400),
+                          fontWeight: FontWeight.w400,
                         ),
                         '',
                       ),
@@ -123,21 +123,21 @@ class _LoginPageForm extends State<LoginPage> {
               children: [
                 Center(
                   child: Text(
-                    style: TextStyle(fontSize: 30, fontWeight: FontWeight(400)),
+                    style: TextStyle(fontSize: 30, fontWeight:  FontWeight.w400),
                     'Welcome.',
                   ),
                 ),
 
                 Center(
                   child: Text(
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight(400)),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
                     '',
                   ),
                 ),
 
                 Center(
                   child: Text(
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight(400)),
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
                     'Please, enter details below.',
                   ),
                 ),
