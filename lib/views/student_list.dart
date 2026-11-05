@@ -172,27 +172,28 @@ class _StudentListState extends State<StudentList> {
                     child: ListTile(
                       title: Card(
                         elevation: 2,
-                        child: SizedBox(
-                          width: 180,
-                          height: 70,
-                          child: GestureDetector(
-                            onTap: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) =>
-                                    (NoteList(studentId: student.id)),
-                                ),
-                              );
-                            },
-                          
-                            child: Column(
+                        child: Column(
                               children: [
-                                Text(
-                                  'Name: ${student.givenName!} ${student.familyName!}, Id: ${student.id!}',
-                                  style: TextStyle(fontSize: 18),
-                                  textAlign: TextAlign.center,
-                                ),
+                                SizedBox(
+                                  width: 180,
+                                  height: 30,
+                                  child: GestureDetector(
+                                    onTap: () {
+                                      Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (context) =>
+                                          (NoteList(studentId: student.id)),
+                                        ),
+                                      );
+                                    },
+                                    child: Text(
+                                      'Name: ${student.givenName!} ${student.familyName!}, Id: ${student.id!}',
+                                      style: TextStyle(fontSize: 18),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                  ),
+                                ), 
                               
                                 Card(
                                   elevation: 2,
@@ -210,15 +211,14 @@ class _StudentListState extends State<StudentList> {
                                         child: Text(
                                           'Tags: ${student.tags!
                                             .map((id)=>tags
-                                            .firstWhere((tag) => tag.id == id).text).join(' ,')}'
+                                            .firstWhere((tag) => tag.id == id).text).join(' ,')}',
+                                            textAlign: TextAlign.center,
                                         ),
                                       ),
                                     )
                                   ),
                               ]
                             ),
-                          ),
-                        ),
                       ),
                     )
                   );
@@ -229,7 +229,7 @@ class _StudentListState extends State<StudentList> {
                             elevation: 2,
                             child: SizedBox(
                               width: 180,
-                              height: 70,
+                              height: 60,
                               child: GestureDetector(
                                 onTap: () {
                                   Navigator.push(
