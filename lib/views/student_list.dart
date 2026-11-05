@@ -107,13 +107,25 @@ class _StudentListState extends State<StudentList> {
 
               if (value == 'sort_last_name_AZ') {
                 setState(() {
-                  student.sort((a, b) => a.familyName!.compareTo(b.givenName!));
+                  student.sort((a, b) => a.familyName!.compareTo(b.familyName!));
                 });
               }
 
               if (value == 'sort_last_name_ZA') {
                 setState(() {
-                  student.sort((a, b) => b.familyName!.compareTo(a.givenName!));
+                  student.sort((a, b) => b.familyName!.compareTo(a.familyName!));
+                });
+              }
+
+              if (value == 'sort_id_asc') {
+                setState(() {
+                  student.sort((a, b) => a.id!.compareTo(b.id!));
+                });
+              }
+
+              if (value == 'sort_id_desc') {
+                setState(() {
+                  student.sort((a, b) => b.id!.compareTo(a.id!));
                 });
               }
             },
@@ -161,8 +173,8 @@ class _StudentListState extends State<StudentList> {
                       title: Card(
                         elevation: 2,
                         child: SizedBox(
-                          width: 200,
-                          height: 75,
+                          width: 180,
+                          height: 70,
                           child: GestureDetector(
                             onTap: () {
                               Navigator.push(
@@ -194,7 +206,7 @@ class _StudentListState extends State<StudentList> {
                                         ), 
                                       child: SizedBox(
                                         width: 150,
-                                        height: 25,
+                                        height: 20,
                                         child: Text(
                                           'Tags: ${student.tags!
                                             .map((id)=>tags
@@ -216,8 +228,8 @@ class _StudentListState extends State<StudentList> {
                           title: Card(
                             elevation: 2,
                             child: SizedBox(
-                              width: 100,
-                              height: 75,
+                              width: 180,
+                              height: 70,
                               child: GestureDetector(
                                 onTap: () {
                                   Navigator.push(
