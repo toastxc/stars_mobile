@@ -39,6 +39,7 @@ class _StudentListState extends State<StudentList> {
       setState(() {
         students = response.$2.students!;
         tags = response.$2.tags!;
+        _filteredStudents = List<Students>.from(students);
       });
     } else {
       throw Exception('Failed to load student data: ${response.$1}');
