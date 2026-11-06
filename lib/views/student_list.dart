@@ -176,7 +176,7 @@ class _StudentListState extends State<StudentList> {
                         child: Column(
                               children: [
                                 SizedBox(
-                                  width: 180,
+                                  width: 260,
                                   height: 30,
                                   child: GestureDetector(
                                     onTap: () {
