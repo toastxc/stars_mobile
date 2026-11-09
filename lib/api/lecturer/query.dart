@@ -1,9 +1,9 @@
-class LectuerersResult {
+class LecturersResult {
   List<Users>? users;
 
-  LectuerersResult({this.users});
+  LecturersResult({this.users});
 
-  LectuerersResult.fromJson(Map<String, dynamic> json) {
+  LecturersResult.fromJson(Map<String, dynamic> json) {
     if (json['users'] != null) {
       users = <Users>[];
       json['users'].forEach((v) {

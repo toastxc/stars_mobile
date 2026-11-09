@@ -73,7 +73,7 @@ class API {
     );
   }
 
-  Future<(int, LectuerersResult)> lecturersGet(List<int> list) async {
+  Future<(int, LecturersResult)> lecturersGet(List<int> list) async {
     final query = (jsonEncode(list));
 
     final uri = "$url/lecturers?query=$query";
@@ -82,7 +82,7 @@ class API {
 
     return (
       response.statusCode,
-      LectuerersResult.fromJson(jsonDecode(response.body)),
+      LecturersResult.fromJson(jsonDecode(response.body)),
     );
   }
 
