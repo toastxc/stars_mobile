@@ -108,13 +108,17 @@ class _StudentListState extends State<StudentList> {
 
               if (value == 'sort_last_name_AZ') {
                 setState(() {
-                  student.sort((a, b) => a.familyName!.compareTo(b.familyName!));
+                  student.sort(
+                    (a, b) => a.familyName!.compareTo(b.familyName!),
+                  );
                 });
               }
 
               if (value == 'sort_last_name_ZA') {
                 setState(() {
-                  student.sort((a, b) => b.familyName!.compareTo(a.familyName!));
+                  student.sort(
+                    (a, b) => b.familyName!.compareTo(a.familyName!),
+                  );
                 });
               }
 
@@ -174,84 +178,86 @@ class _StudentListState extends State<StudentList> {
                       title: Card(
                         elevation: 2,
                         child: Column(
-                              children: [
-                                SizedBox(
-                                  width: 260,
-                                  height: 30,
-                                  child: GestureDetector(
-                                    onTap: () {
-                                      Navigator.push(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (context) =>
-                                          (NoteList(studentId: student.id)),
-                                        ),
-                                      );
-                                    },
-                                    child: Text(
-                                      'Name: ${student.givenName!} ${student.familyName!}, Id: ${student.id!}',
-                                      style: TextStyle(fontSize: 18),
-                                      textAlign: TextAlign.center,
-                                    ),
-                                  ),
-                                ), 
-                              
-                                Card(
-                                  elevation: 2,
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(9.0),
-                                      color: 
-                                        student.tags!
-                                          .map((id)=>tags
-                                          .firstWhere((tag) => tag.id == id).color).join(' ,').toColor()
-                                        ), 
-                                      child: SizedBox(
-                                        width: 150,
-                                        height: 20,
-                                        child: Text(
-                                          'Tags: ${student.tags!
-                                            .map((id)=>tags
-                                            .firstWhere((tag) => tag.id == id).text).join(' ,')}',
-                                            textAlign: TextAlign.center,
-                                        ),
-                                      ),
-                                    )
-                                  ),
-                              ]
-                            ),
-                      ),
-                    )
-                  );
-                } else {
-                      return Center(
-                        child: ListTile(
-                          title: Card(
-                            elevation: 2,
-                            child: SizedBox(
-                              width: 180,
-                              height: 60,
+                          children: [
+                            SizedBox(
+                              width: 260,
+                              height: 30,
                               child: GestureDetector(
                                 onTap: () {
                                   Navigator.push(
                                     context,
                                     MaterialPageRoute(
                                       builder: (context) =>
-                                        (NoteList(studentId: student.id)),
+                                          (NoteList(studentId: student.id)),
                                     ),
                                   );
                                 },
-                          
-                                  child: Text(
-                                      'Name: ${student.givenName!} ${student.familyName!}, Id: ${student.id!}',
-                                      style: TextStyle(fontSize: 18),
-                                      textAlign: TextAlign.center,
-                                    ),
+                                child: Text(
+                                  'Name: ${student.givenName!} ${student.familyName!}, Id: ${student.id!}',
+                                  style: TextStyle(fontSize: 18),
+                                  textAlign: TextAlign.center,
+                                ),
                               ),
                             ),
+
+                            Card(
+                              elevation: 2,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(9.0),
+                                  color: student.tags!
+                                      .map(
+                                        (id) => tags
+                                            .firstWhere((tag) => tag.id == id)
+                                            .color,
+                                      )
+                                      .join(' ,')
+                                      .toColor(),
+                                ),
+                                child: SizedBox(
+                                  width: 150,
+                                  height: 20,
+                                  child: Text(
+                                    'Tags: ${student.tags!.map((id) => tags.firstWhere((tag) => tag.id == id).text).join(' ,')}',
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  );
+                } else {
+                  return Center(
+                    child: ListTile(
+                      title: Card(
+                        elevation: 2,
+                        child: SizedBox(
+                          width: 180,
+                          height: 60,
+                          child: GestureDetector(
+                            onTap: () {
+                              Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) =>
+                                      (NoteList(studentId: student.id)),
+                                ),
+                              );
+                            },
+
+                            child: Text(
+                              'Name: ${student.givenName!} ${student.familyName!}, Id: ${student.id!}',
+                              style: TextStyle(fontSize: 18),
+                              textAlign: TextAlign.center,
+                            ),
                           ),
-                        )
-                      );
+                        ),
+                      ),
+                    ),
+                  );
                 }
               },
             ),
