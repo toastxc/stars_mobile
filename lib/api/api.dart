@@ -14,12 +14,21 @@ class API {
   String password;
   String url;
   http_auth.BasicAuthClient? client;
+  // laravel user ID
+  int? id;
+  // device ID for firebase
+  String? deviceToken;
   bool loggedIn = false;
 
   API(this.url, this.username, this.password);
 
-  http_auth.BasicAuthClient? login() {
+  Future<http_auth.BasicAuthClient?> login() async {
     client = http_auth.BasicAuthClient(username, password);
+
+    var res = await signin(deviceToken!);
+    id = res.$2;
+
+
     return client;
   }
 
@@ -86,8 +95,8 @@ class API {
     );
   }
 
-  Future<(int, int)> whoami() async {
-    final uri = "$url/whoami";
+  Future<(int, int)> signin(String deviceToken) async {
+    final uri = "$url/signin?device_token=$deviceToken";
 
     final response = await client!.get(Uri.parse(uri));
 
