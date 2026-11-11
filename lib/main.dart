@@ -7,16 +7,27 @@ import 'package:stars_mobile/views/login.dart';
 import 'package:stars_mobile/views/note_list/lib.dart';
 import 'package:stars_mobile/views/student_list.dart';
 
-void main() {
+
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+
+
+Future<void> main() async {
   var api = API("http://localhost:8000/api/v1", "", "");
 
   if (kDebugMode) {
-    api = API("http://localhost:8000/api/v1", "test@example.com", "Password1");
+    api = API("http://10.0.2.2:8000/api/v1", "test@example.com", "Password1");
   }
 
   api.login();
 
   Get.put<API>(api);
+
+
+  WidgetsFlutterBinding.ensureInitialized();
+await Firebase.initializeApp(
+  options: DefaultFirebaseOptions.currentPlatform,
+);
 
   runApp(const MyApp());
 }
