@@ -19,7 +19,6 @@ class _NoteListState extends State<NoteList> {
   Student? student;
   bool loading = true;
   Map<int, String> lecturers = {};
-  int? myId;
 
   @override
   void initState() {
@@ -30,25 +29,8 @@ class _NoteListState extends State<NoteList> {
   Future<void> builder() async {
     await fetchNotes();
     await fetchLecturers();
-    await fetchSelf();
 
     setState(() {});
-  }
-
-  Future<void> fetchSelf() async {
-    try {
-      final response = await api.whoami();
-
-      if (response.$1 == 200) {
-        setState(() {
-          myId = response.$2;
-        });
-      } else {
-        throw Exception('Failed to load whoami: ${response.$1}');
-      }
-    } catch (e) {
-      throw Exception("$e");
-    }
   }
 
   Future<void> fetchLecturers() async {
@@ -178,7 +160,8 @@ class _NoteListState extends State<NoteList> {
               onPressed: () async {
                 Navigator.of(context).pop();
 
-                await api.noteStore(student!.id!, text.text);
+                var res = await api.noteStore(student!.id!, text.text);
+                print("waaaaaaaaaaaaaaaaaaaaaaaaaaaa");
 
                 await fetchNotes();
               },
@@ -212,7 +195,7 @@ class _NoteListState extends State<NoteList> {
 
             MenuAnchor? trailing;
             Color? color;
-            if (note.lecturerId == myId) {
+            if (note.lecturerId == api.id) {
               trailing = MenuAnchor(
                 builder:
                     (
