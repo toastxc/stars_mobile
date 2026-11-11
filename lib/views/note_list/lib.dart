@@ -20,7 +20,6 @@ class _NoteListState extends State<NoteList> {
   bool loading = true;
   Map<int, String> lecturers = {};
 
-
   @override
   void initState() {
     super.initState();
@@ -31,10 +30,8 @@ class _NoteListState extends State<NoteList> {
     await fetchNotes();
     await fetchLecturers();
 
-
     setState(() {});
   }
-
 
   Future<void> fetchLecturers() async {
     try {
@@ -165,7 +162,6 @@ class _NoteListState extends State<NoteList> {
 
                 var res = await api.noteStore(student!.id!, text.text);
                 print("waaaaaaaaaaaaaaaaaaaaaaaaaaaa");
-
 
                 await fetchNotes();
               },

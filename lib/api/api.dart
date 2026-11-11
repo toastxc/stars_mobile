@@ -28,7 +28,6 @@ class API {
     var res = await signin(deviceToken!);
     id = res.$2;
 
-
     return client;
   }
 
