@@ -21,7 +21,7 @@ void main() {
       await tester.pumpWidget(const MyApp());
       await tester.pumpAndSettle();
 
-      expect(find.text('Home'), findsOneWidget);
+      expect(find.text('Log In'), findsOneWidget);
     });
 
     testWidgets('The app renders Drawer when user logs in', (
