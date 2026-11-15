@@ -1,36 +1,89 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:get/get.dart';
+import 'package:stars_mobile/api/api.dart';
+import 'package:stars_mobile/main.dart';
+import 'package:stars_mobile/views/login.dart';
+import '../mockAPI.dart';
 
 void main() {
-  setup() async {
-    //
-  }
+  group('Login Widget Tests', () {
+    tearDown(() {
+      Get.reset();
+    });
 
-  testWidgets('valid credentials navigate to main page', (
-    WidgetTester tester,
-  ) async {
-    // await tester.pumpWidget(
-    //   ChangeNotifierProvider(
-    //   //
-    //   ),
-    // );
-    await tester.pumpAndSettle();
+    testWidgets(
+      'The app submits credentials, sets loggedIn to true, and navigates with 200',
+      (WidgetTester tester) async {
+        final mockApi = MockAPI(fakeStatusCode: 200);
+        mockApi.loggedIn = false;
+        Get.put<API>(mockApi);
 
-    // verify UI elements exist
-    expect(find.text('Login'), findsWidgets);
-    expect(find.byType(TextFormField), findsNWidgets(2)); // Email & Password
+        await tester.pumpWidget(const MaterialApp(home: LoginPage()));
 
-    // enters credentials
-    await tester.enterText(
-      find.byType(TextFormField).first,
-      'test@example.com',
+        // checks if the logged-out form renders
+        expect(find.text('Welcome.'), findsOneWidget);
+        expect(find.text('Please, enter details below.'), findsOneWidget);
+
+        // enter username and password to the TextFormFields
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Username'),
+          'test_user',
+        );
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Password'),
+          'test_password',
+        );
+
+        await tester.tap(find.text('submit'));
+        await tester.pumpAndSettle();
+
+        // checks if API credentials and auth state updated, and MyApp loaded
+        expect(mockApi.username, equals('test_user'));
+        expect(mockApi.password, equals('test_password'));
+        expect(mockApi.loggedIn, isTrue);
+        expect(find.byType(MyApp), findsOneWidget);
+      },
     );
-    await tester.enterText(find.byType(TextFormField).last, 'Password1');
 
-    // taps the login button
-    await tester.tap(find.text('Login'));
-    await tester.pumpAndSettle();
+    testWidgets(
+      'The app renders logged-in view and logs out when Log Out button is tapped',
+      (WidgetTester tester) async {
+        final mockApi = MockAPI(fakeStatusCode: 200);
+        mockApi.loggedIn = true;
+        Get.put<API>(mockApi);
 
-    // verify it navigates away from the login screen??
+        await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+
+        // checks if message renders instead of the form
+        expect(find.text('You are currently logged in!'), findsOneWidget);
+        expect(find.text('Log Out'), findsOneWidget);
+        expect(find.text('Welcome.'), findsNothing);
+
+        await tester.tap(find.text('Log Out'));
+        await tester.pumpAndSettle();
+
+        expect(mockApi.loggedIn, isFalse);
+        expect(find.text('Welcome.'), findsOneWidget);
+        expect(find.text('You are currently logged in!'), findsNothing);
+      },
+    );
+
+    testWidgets('The app displays HTTP ERROR when login fails', (
+      WidgetTester tester,
+    ) async {
+      final mockApi = MockAPI(fakeStatusCode: 500);
+      mockApi.loggedIn = false;
+      Get.put<API>(mockApi);
+
+      await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+
+      await tester.tap(find.text('submit'));
+      await tester.pumpAndSettle();
+
+      // user stays logged out and sees the error
+      expect(mockApi.loggedIn, isFalse);
+      expect(find.text('HTTP ERROR: 500'), findsOneWidget);
+    });
   });
 }

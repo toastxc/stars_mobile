@@ -1,3 +1,4 @@
+import 'package:http_auth/http_auth.dart' as http_auth;
 import 'package:stars_mobile/api/api.dart';
 import 'package:stars_mobile/api/lecturer/query.dart';
 import 'package:stars_mobile/api/note/destroy.dart';
@@ -10,6 +11,11 @@ class MockAPI extends API {
 
   MockAPI({required this.fakeStatusCode})
     : super('fakeURL', 'fakeUsername', 'fakePassword');
+
+  @override
+  Future<http_auth.BasicAuthClient?> login() async {
+    return null;
+  }
 
   @override
   Future<(int, StudentIndexResult)> studentIndex() async {
