@@ -71,6 +71,7 @@ class _LoginPageForm extends State<LoginPage> {
 
     return Scaffold(
       body: Container(
+
         margin: EdgeInsets.all(24),
         child: Align(
           alignment: Alignment.center,
