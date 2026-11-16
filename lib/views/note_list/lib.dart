@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:stars_mobile/api/student/show.dart';
 import '../../api/api.dart';
 
+enum Choose { note, reminder }
+
 class NoteList extends StatefulWidget {
   final dynamic studentId;
 
@@ -184,6 +186,107 @@ class _NoteListState extends State<NoteList> {
     );
   }
 
+  Future<void> _dialogChoose(BuildContext context, API api) {
+    Choose selected = .note;
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          content: StatefulBuilder(
+            builder: (BuildContext context, StateSetter setState) {
+              return SegmentedButton<Choose>(
+                segments: const <ButtonSegment<Choose>>[
+                  ButtonSegment<Choose>(
+                    value: Choose.note,
+                    label: Text('Note'),
+                  ),
+                  ButtonSegment<Choose>(
+                    value: Choose.reminder,
+                    label: Text('Reminder'),
+                  ),
+                ],
+                selected: <Choose>{selected},
+                onSelectionChanged: (Set<Choose> newSelection) {
+                  setState(() {
+                    selected = newSelection.first;
+                  });
+                },
+              );
+            },
+          ),
+
+          actions: <Widget>[
+            TextButton(
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
+              child: const Text('Create'),
+              onPressed: () async {
+                Navigator.of(context).pop();
+
+                switch (selected) {
+                  case Choose.note:
+                    _dialogCreate(context, api);
+                    break;
+                  case Choose.reminder:
+                    _dialogCreateReminder(context, api);
+                }
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  Future<void> _dialogCreateReminder(BuildContext context, API api) {
+    late final text = TextEditingController(text: "");
+
+    return showDialog<void>(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('New Reminder'),
+          content: TextFormField(
+            maxLines: null,
+            controller: text,
+            enableSuggestions: false,
+            autocorrect: false,
+            decoration: const InputDecoration(border: UnderlineInputBorder()),
+          ),
+          actions: <Widget>[
+            TextButton(
+              style: TextButton.styleFrom(
+                textStyle: Theme.of(context).textTheme.labelLarge,
+              ),
+              child: const Text('Submit'),
+              onPressed: () async {
+                Navigator.of(context).pop();
+
+                var res = await api.noteStore(student!.id!, text.text);
+
+                // poll lecturers if we have not authored any notes.
+                bool contains_us = false;
+                notes.forEach((note) {
+                  if (note.lecturerId == api.id) {
+                    contains_us = true;
+                  }
+                });
+
+                await fetchNotes();
+                if (!contains_us) {
+                  await fetchLecturers();
+                }
+
+                setState(() {});
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   final menu = ["delete", "edit"];
 
   @override
@@ -191,12 +294,12 @@ class _NoteListState extends State<NoteList> {
     return Scaffold(
       floatingActionButton: FloatingActionButton(
         onPressed: () {
-          _dialogCreate(context, api);
+          _dialogChoose(context, api);
         },
         child: Icon(Icons.create),
       ),
       appBar: AppBar(
-        title: Text('Notes List'),
+        title: Text('${student!.givenName} ${student!.familyName} '),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         centerTitle: true,
       ),
