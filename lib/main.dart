@@ -54,7 +54,6 @@ Future<void> main() async {
   api.deviceToken = token;
   api.login();
 
-
   Get.put<API>(api);
 
   runApp(const MyApp());

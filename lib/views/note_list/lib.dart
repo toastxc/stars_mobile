@@ -161,9 +161,21 @@ class _NoteListState extends State<NoteList> {
                 Navigator.of(context).pop();
 
                 var res = await api.noteStore(student!.id!, text.text);
-                print("waaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+
+                // poll lecturers if we have not authored any notes.
+                bool contains_us = false;
+                notes.forEach((note) {
+                  if (note.lecturerId == api.id) {
+                    contains_us = true;
+                  }
+                });
 
                 await fetchNotes();
+                if (!contains_us) {
+                  await fetchLecturers();
+                }
+
+                setState(() {});
               },
             ),
           ],
@@ -173,6 +185,7 @@ class _NoteListState extends State<NoteList> {
   }
 
   final menu = ["delete", "edit"];
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
