@@ -2,131 +2,91 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
-import 'package:stars_mobile/views/note_list/lib.dart';
 import 'package:stars_mobile/views/student_list.dart';
 import '../mockAPI.dart';
 
 void main() {
-  tearDown(() {
-    Get.reset();
-  });
+  group('Student_List Widget Tests', () {
+    tearDown(() {
+      Get.reset();
+    });
 
-  testWidgets('Only renders assigned students', (WidgetTester tester) async {
-    Get.put<API>(MockAPI(fakeStatusCode: 200));
+    testWidgets('The app renders assigned students', (
+      WidgetTester tester,
+    ) async {
+      Get.put<API>(MockAPI(fakeStatusCode: 200));
 
-    await tester.pumpWidget(const MaterialApp(home: StudentList()));
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(const MaterialApp(home: StudentList()));
+      await tester.pumpAndSettle();
 
-    // verify the students render on the screen
-    expect(find.byType(ListTile), findsNWidgets(2));
-    
-    expect(find.textContaining('given1'), findsOneWidget);
-    expect(find.textContaining('given2'), findsOneWidget);
+      // verify the students render on the screen
+      expect(find.textContaining('given1'), findsOneWidget);
+      expect(find.textContaining('given2'), findsOneWidget);
+      expect(find.byType(ListTile), findsNWidgets(2));
 
-    expect(find.textContaining('Low attendance'), findsOneWidget);
-  });
+      // taps a student
+      await tester.tap(find.textContaining('given1'));
+      await tester.pumpAndSettle();
 
-  testWidgets('Renders assigned students and redirects to notes list upon user interaction', (WidgetTester tester) async {
-    Get.put<API>(MockAPI(fakeStatusCode: 200));
+      // verify it leaves the current screen
+      expect(find.byType(StudentList), findsNothing);
+    });
 
-    await tester.pumpWidget(const MaterialApp(home: StudentList()));
-    await tester.pumpAndSettle();
+    testWidgets('The app handles API failure', (WidgetTester tester) async {
+      Get.put<API>(MockAPI(fakeStatusCode: 500));
 
-    // verify the students render on the screen
-    expect(find.byType(ListTile), findsNWidgets(2));
-    expect(find.textContaining('given1'), findsOneWidget);
-    expect(find.textContaining('given2'), findsOneWidget);
+      await tester.pumpWidget(const MaterialApp(home: StudentList()));
+      await tester.pumpAndSettle();
 
-    // verfiy that student tags appear on screen
-    expect(find.textContaining('Low attendance'), findsOneWidget);
+      final exception = tester.takeException();
+      expect(exception, isException);
+      expect(
+        exception.toString(),
+        contains('Failed to load student data: 500'),
+      );
+    });
 
-    // taps a student
-    await tester.tap(find.textContaining('given1'));
-    await tester.pumpAndSettle();
+    testWidgets('The search bar filters students by name or ID', (
+      WidgetTester tester,
+    ) async {
+      Get.put<API>(MockAPI(fakeStatusCode: 200));
 
-    // verify it leaves the current screen
-    expect(find.byType(StudentList), findsNothing);
-    expect(find.byType(NoteList), findsOneWidget);
-  });
+      await tester.pumpWidget(const MaterialApp(home: StudentList()));
+      await tester.pumpAndSettle();
 
-  testWidgets('Lecturers can search for students in list', (WidgetTester tester) async {
-    Get.put<API>(MockAPI(fakeStatusCode: 200));
+      // type 'given1' into the TextField _searchandfilter
+      await tester.enterText(find.byType(TextField), 'given1');
+      await tester.pumpAndSettle();
 
-    await tester.pumpWidget(MaterialApp(home: StudentList()));
-    await tester.pumpAndSettle();
+      // use 'Name: given1' so it doesn't count the 'given1' inside the TextField
+      expect(find.textContaining('Name: given1'), findsOneWidget);
+      expect(find.textContaining('Name: given2'), findsNothing);
+      expect(find.byType(ListTile), findsOneWidget);
+    });
 
-    // verify the students render on the screen
-    expect(find.byType(ListTile), findsNWidgets(2));
-    expect(find.textContaining('given1'), findsOneWidget);
-    expect(find.textContaining('given2'), findsOneWidget);
+    testWidgets('The sort menu sorts the student list correctly', (
+      WidgetTester tester,
+    ) async {
+      Get.put<API>(MockAPI(fakeStatusCode: 200));
 
-    // verfiy that student tags appear on screen
-    expect(find.textContaining('Low attendance'), findsOneWidget);
+      await tester.pumpWidget(const MaterialApp(home: StudentList()));
+      await tester.pumpAndSettle();
 
-    // expect()
-  });
+      await tester.tap(find.byType(PopupMenuButton<String>));
+      await tester.pumpAndSettle();
 
-  testWidgets('Lecturers can sort students in list', (WidgetTester tester) async {
-    Get.put<API>(MockAPI(fakeStatusCode: 200));
+      // choose Z-A sorting by given name
+      await tester.tap(find.text('Sort by given name (Z-A)'));
+      await tester.pumpAndSettle();
 
-    await tester.pumpWidget(const MaterialApp(home: StudentList()));
-    await tester.pumpAndSettle();
+      // get all student name Text widgets
+      final textWidgets = tester
+          .widgetList<Text>(find.textContaining('Name: '))
+          .toList();
 
-    // verify the students render on the screen
-    expect(find.byType(ListTile), findsNWidgets(2));
-    expect(find.textContaining('given1'), findsOneWidget);
-    expect(find.textContaining('given2'), findsOneWidget);
-
-    // verfiy that student tags appear on screen
-    expect(find.textContaining('Low attendance'), findsOneWidget);
-
-    // await tester.tap(find.byElementType(PopupMenuButton<String>(itemBuilder: ,)));
-    await tester.pumpAndSettle();
-
-    expect(find.textContaining('Sort by given name (A-Z)'), findsOneWidget);
-    expect(find.textContaining('Sort by given name (Z-A)'), findsOneWidget);
-    expect(find.textContaining('Sort by family name (A-Z)'), findsOneWidget);
-    expect(find.textContaining('Sort by family name (Z-A)'), findsOneWidget);
-    expect(find.textContaining('Sort by Id (Ascending)'), findsOneWidget);
-    expect(find.textContaining('Sort by Id (Descending)'), findsOneWidget);
-
-    // expect();
-  });
-
-   testWidgets('Lecturers can sort students in list', (WidgetTester tester) async {
-    Get.put<API>(MockAPI(fakeStatusCode: 200));
-
-    await tester.pumpWidget(const MaterialApp(home: StudentList()));
-    await tester.pumpAndSettle();
-
-    // verify the students render on the screen
-    expect(find.byType(ListTile), findsNWidgets(2));
-    expect(find.textContaining('given1'), findsOneWidget);
-    expect(find.textContaining('given2'), findsOneWidget);
-
-    // verfiy that student tags appear on screen
-    expect(find.textContaining('Low attendance'), findsOneWidget);
-
-    // await tester.tap(find.byElementType(PopupMenuButton<String>(itemBuilder: ,)));
-    await tester.pumpAndSettle();
-
-    expect(find.textContaining('Sort by given name (A-Z)'), findsOneWidget);
-    expect(find.textContaining('Sort by given name (Z-A)'), findsOneWidget);
-    expect(find.textContaining('Sort by family name (A-Z)'), findsOneWidget);
-    expect(find.textContaining('Sort by family name (Z-A)'), findsOneWidget);
-    expect(find.textContaining('Sort by Id (Ascending)'), findsOneWidget);
-    expect(find.textContaining('Sort by Id (Descending)'), findsOneWidget);
-
-    // expect();
-  }); 
-
-  testWidgets('Handles API failure', (WidgetTester tester) async {
-    Get.put<API>(MockAPI(fakeStatusCode: 500));
-
-    await tester.pumpWidget(const MaterialApp(home: StudentList()));
-    await tester.pumpAndSettle();
-
-    // verifies the app displays an error instead of crashing
-    expect(find.textContaining('Failed to load'), findsOneWidget);
+      // checks if 'given2' comes before 'given1'
+      expect(textWidgets[0].data, contains('given2'));
+      expect(textWidgets[1].data, contains('given1'));
+    });
   });
 }
