@@ -25,10 +25,11 @@ class MockAPI extends API {
         200,
         StudentIndexResult(
           students: [
-            Students(id: 1, givenName: 'given1', familyName: 'family1'),
-            Students(id: 2, givenName: 'given2', familyName: 'family2'),
+            Students(id: 1, givenName: 'given1', familyName: 'family1', tags: [1]),
+            Students(id: 2, givenName: 'given2', familyName: 'family2', tags: [2]),
           ],
-          tags: [],
+          tags: [Tags(id: 1, text: 'Low attendance', color: '#fffeee'),
+            Tags(id: 2, text: 'Not paying attention', color: '#efeefe')],
         ),
       );
     }

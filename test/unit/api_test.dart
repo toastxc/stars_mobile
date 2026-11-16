@@ -1,10 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:stars_mobile/api/api.dart';
+import 'package:stars_mobile/api/lecturer/whoami.dart';
 
 void main() {
   test('API performs Student and Note CRUD', () async {
     var api = API(
-      "http://127.0.0.1:8000/api/v1",
+      "http://localhost:8000/api/v1",
       "test@example.com",
       "Password1",
     );
@@ -41,5 +42,23 @@ void main() {
     // DELETE
     final deleteResponse = await api.noteDelete(newNoteId);
     expect(deleteResponse.$1, 200);
+  });
+
+  test('User can login and API performs user-lecturer id mapping after login', () async {
+    var api = API(
+      "http://localhost:8000/api/v1",
+      "test@example.com",
+      "Password1",
+    );
+    api.login();
+
+    // verifies login
+    final userResponse = await WhoamiResult();
+    final lecturerResult = await userResponse.id;
+
+    expect(userResponse.id, 200);
+
+    expect(lecturerResult, 200);
+
   });
 }

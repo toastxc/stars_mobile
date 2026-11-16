@@ -23,6 +23,7 @@ class _StudentListState extends State<StudentList> {
 
   List<Students> _filteredStudents = [];
   bool _isLoading = false;
+  bool _failedAPI = false;
 
   @override
   void initState() {
@@ -42,8 +43,10 @@ class _StudentListState extends State<StudentList> {
         _filteredStudents = students;
       });
     } else {
-      throw Exception('Failed to load student data: ${response.$1}');
-    }
+        setState(() {
+          _failedAPI = true;
+      });
+    } 
   }
 
   @override
@@ -171,9 +174,14 @@ class _StudentListState extends State<StudentList> {
               itemCount: _filteredStudents.length,
               itemBuilder: (context, index) {
                 final student = _filteredStudents[index];
+                final exception = Exception('Failed to load student data.');
 
                 Card? tagUi;
 
+                if (_failedAPI == true) {
+                  return ErrorWidget(exception);
+                } 
+              
                 if (student.tags != null && student.tags!.isNotEmpty) {
                   final color = student.tags!
                       .map((id) => tags.firstWhere((tag) => tag.id == id).color)
