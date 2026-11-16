@@ -1,11 +1,21 @@
+import 'package:http_auth/http_auth.dart' as http_auth;
 import 'package:stars_mobile/api/api.dart';
+import 'package:stars_mobile/api/lecturer/query.dart';
+import 'package:stars_mobile/api/note/destroy.dart';
+import 'package:stars_mobile/api/note/store.dart';
 import 'package:stars_mobile/api/student/index.dart';
+import 'package:stars_mobile/api/student/show.dart';
 
 class MockAPI extends API {
   final int fakeStatusCode;
 
   MockAPI({required this.fakeStatusCode})
-    : super('fakeUsername', 'fakePassword', 'fakeURL');
+    : super('fakeURL', 'fakeUsername', 'fakePassword');
+
+  @override
+  Future<http_auth.BasicAuthClient?> login() async {
+    return null;
+  }
 
   @override
   Future<(int, StudentIndexResult)> studentIndex() async {
@@ -24,5 +34,110 @@ class MockAPI extends API {
     }
     // Sad path :(
     return (fakeStatusCode, StudentIndexResult(students: [], tags: []));
+  }
+
+  @override
+  Future<(int, StudentShowResult)> studentShow(int studentId) async {
+    if (fakeStatusCode == 200) {
+      return (
+        200,
+        StudentShowResult.fromJson({
+          'student': {
+            'given_name': 'KFC',
+            'family_name': 'McDonalds',
+            'id': studentId,
+          },
+          'notes': [
+            {
+              'student_id': studentId,
+              'lecturer_id': 7,
+              'content': 'Doing well',
+              'id': 1,
+            },
+          ],
+        }),
+      );
+    }
+    return (fakeStatusCode, StudentShowResult());
+  }
+
+  @override
+  Future<(int, NoteStoreResult)> noteStore(
+    int studentId,
+    String content,
+  ) async {
+    if (fakeStatusCode == 200) {
+      return (
+        200,
+        NoteStoreResult.fromJson({
+          'note': {
+            'student_id': studentId,
+            'lecturer_id': 99,
+            'content': content,
+            'id': 10,
+          },
+        }),
+      );
+    }
+    return (fakeStatusCode, NoteStoreResult());
+  }
+
+  @override
+  Future<(int, NoteDestroyResult)> noteDelete(int noteId) async {
+    if (fakeStatusCode == 200) {
+      return (
+        200,
+        NoteDestroyResult.fromJson({
+          'note': {
+            'student_id': 108,
+            'lecturer_id': 4,
+            'content': 'This note was deleted',
+            'id': noteId,
+          },
+        }),
+      );
+    }
+    return (fakeStatusCode, NoteDestroyResult());
+  }
+
+  @override
+  Future<(int, NoteStoreResult)> noteEdit(int noteId, String content) async {
+    if (fakeStatusCode == 200) {
+      return (
+        200,
+        NoteStoreResult.fromJson({
+          'note': {
+            'student_id': 108,
+            'lecturer_id': 4,
+            'content': content,
+            'id': noteId,
+          },
+        }),
+      );
+    }
+    return (fakeStatusCode, NoteStoreResult());
+  }
+
+  @override
+  Future<(int, LecturersResult)> lecturersGet(List<int> list) async {
+    if (fakeStatusCode == 200) {
+      return (
+        200,
+        LecturersResult.fromJson({
+          'users': [
+            {'name': 'Hungry Jacks', 'id': list.first},
+          ],
+        }),
+      );
+    }
+    return (fakeStatusCode, LecturersResult());
+  }
+
+  @override
+  Future<(int, int)> whoami() async {
+    if (fakeStatusCode == 200) {
+      return (200, 666);
+    }
+    return (fakeStatusCode, 999);
   }
 }
