@@ -13,8 +13,8 @@ class Home extends StatelessWidget {
         children: [
           Image.asset(
             'images/logo.png',
-            width: 60.0,
-            height: 60.0,
+            width: 80.0,
+            height: 80.0,
             fit: BoxFit.contain,
           ),
 
