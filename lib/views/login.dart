@@ -33,50 +33,23 @@ class _LoginPageForm extends State<LoginPage> {
   Widget build(BuildContext context) {
     if (oldApi.loggedIn) {
       return Scaffold(
-        body: Align(
-          alignment: Alignment.center,
-          child: Container(
-            width: 450,
-            height: 350,
-            decoration: BoxDecoration(
-              border: Border.all(width: 0.75),
-              borderRadius: BorderRadius.all(Radius.circular(10.0)),
-              gradient: LinearGradient(
-                colors: [
-                  Color.fromARGB(86, 143, 97, 156),
-                  Color.fromARGB(200, 184, 120, 201),
-                ],
-              ),
-            ),
-            child: Container(
-              decoration: BoxDecoration(
-                color: Color.fromARGB(86, 143, 97, 156),
-                borderRadius: BorderRadius.circular(9.0),
-              ),
-              child: Center(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Text(
-                      style: TextStyle(
-                        fontSize: 24,
-                        fontWeight: FontWeight.w400,
-                      ),
-                      'You are currently logged in!',
-                    ),
+        body: Container(
+          margin: EdgeInsets.all(24),
+          child: Align(
+            alignment: Alignment.center,
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Text(
+                    style: TextStyle(fontSize: 24, fontWeight: FontWeight.w400),
+                    'You are currently logged in!',
+                  ),
 
-                    Center(
-                      child: Text(
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w400,
-                        ),
-                        '',
-                      ),
-                    ),
-
-                    FilledButton(
+                  SizedBox(
+                    width: double.infinity,
+                    child: FilledButton(
                       onPressed: () {
                         setState(() {
                           var newApi = oldApi;
@@ -87,8 +60,8 @@ class _LoginPageForm extends State<LoginPage> {
                       },
                       child: Text("Log Out"),
                     ),
-                  ],
-                ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -97,116 +70,86 @@ class _LoginPageForm extends State<LoginPage> {
     }
 
     return Scaffold(
-      body: Align(
-        alignment: Alignment.center,
-        child: Container(
-          width: 450,
-          height: 350,
-          decoration: BoxDecoration(
-            border: Border.all(width: 0.75),
-            borderRadius: BorderRadius.all(Radius.circular(10.0)),
-            gradient: LinearGradient(
-              colors: [
-                Color.fromARGB(86, 143, 97, 156),
-                Color.fromARGB(200, 184, 120, 201),
-              ],
-            ),
-          ),
+      body: Container(
+        margin: EdgeInsets.all(24),
+        child: Align(
+          alignment: Alignment.center,
           child: Container(
-            decoration: BoxDecoration(
-              color: Color.fromARGB(86, 143, 97, 156),
-              borderRadius: BorderRadius.circular(9.0),
-            ),
+            decoration: BoxDecoration(),
             child: Column(
+              spacing: 12,
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Center(
-                  child: Text(
-                    style: TextStyle(fontSize: 30, fontWeight: FontWeight.w400),
-                    'Welcome.',
+                Text(
+                  style: TextStyle(fontSize: 30, fontWeight: FontWeight.w400),
+                  'Welcome.',
+                ),
+
+                Text(
+                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
+                  'Please, enter details below.',
+                ),
+
+                TextField(
+                  controller: username,
+                  enableSuggestions: false,
+                  autocorrect: false,
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    labelText: "Username",
                   ),
                 ),
 
-                Center(
-                  child: Text(
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w400),
-                    '',
+                TextField(
+                  controller: password,
+                  obscureText: true,
+                  enableSuggestions: false,
+                  autocorrect: false,
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    labelText: "Password",
                   ),
                 ),
 
-                Center(
-                  child: Text(
-                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),
-                    'Please, enter details below.',
-                  ),
-                ),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton(
+                    style: ButtonStyle(),
+                    onPressed: () async {
+                      var newApi = oldApi;
+                      newApi.username = username.text;
+                      newApi.password = password.text;
+                      newApi.login();
 
-                Center(
-                  child: Card(
-                    elevation: 2,
-                    child: TextFormField(
-                      controller: username,
-                      enableSuggestions: false,
-                      autocorrect: false,
-                      decoration: const InputDecoration(
-                        border: InputBorder.none,
-                        labelText: "Username",
-                      ),
-                    ),
-                  ),
-                ),
+                      print(newApi.username);
 
-                Center(
-                  child: Card(
-                    elevation: 2,
-                    child: TextFormField(
-                      controller: password,
-                      obscureText: true,
-                      enableSuggestions: false,
-                      autocorrect: false,
-                      decoration: const InputDecoration(
-                        border: InputBorder.none,
-                        labelText: "Password",
-                      ),
-                    ),
-                  ),
-                ),
-
-                FilledButton(
-                  onPressed: () async {
-                    var newApi = oldApi;
-                    newApi.username = username.text;
-                    newApi.password = password.text;
-                    newApi.login();
-
-                    print(newApi.username);
-
-                    ScaffoldMessenger.of(
-                      context,
-                    ).showSnackBar(const SnackBar(content: Text('Loading...')));
-                    var result = await newApi.studentIndex();
-                    ScaffoldMessenger.of(context).removeCurrentSnackBar();
-                    if (kDebugMode) {
-                      print(result.$1);
-                    }
-                    if (result.$1 == 200) {
-                      newApi.loggedIn = true;
-                      Get.put<API>(newApi);
-
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute<void>(
-                          builder: (context) => const MyApp(),
-                        ),
-                      );
-                    } else {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('HTTP ERROR: ${result.$1}')),
+                        const SnackBar(content: Text('Loading...')),
                       );
-                    }
-                  },
-                  child: Text('submit'),
+                      var result = await newApi.studentIndex();
+                      ScaffoldMessenger.of(context).removeCurrentSnackBar();
+                      if (kDebugMode) {
+                        print(result.$1);
+                      }
+                      if (result.$1 == 200) {
+                        newApi.loggedIn = true;
+                        Get.put<API>(newApi);
+
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (context) => const MyApp(),
+                          ),
+                        );
+                      } else {
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text('HTTP ERROR: ${result.$1}')),
+                        );
+                      }
+                    },
+                    child: Text('submit'),
+                  ),
                 ),
               ],
             ),
