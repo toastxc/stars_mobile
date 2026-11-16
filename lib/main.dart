@@ -54,6 +54,7 @@ Future<void> main() async {
   api.deviceToken = token;
   api.login();
 
+
   Get.put<API>(api);
 
   runApp(const MyApp());
@@ -66,8 +67,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
-      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.deepPurple)),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
+      theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.lightBlue)),
+      home: const MyHomePage(title: 'STARS'),
     );
   }
 }
