@@ -299,7 +299,9 @@ class _NoteListState extends State<NoteList> {
         child: Icon(Icons.create),
       ),
       appBar: AppBar(
-        title: Text('${student!.givenName} ${student!.familyName} '),
+        title: Text(
+          '${student?.givenName ?? ''} ${student?.familyName ?? ''} ',
+        ),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         centerTitle: true,
       ),

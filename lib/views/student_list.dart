@@ -24,6 +24,8 @@ class _StudentListState extends State<StudentList> {
   List<Students> _filteredStudents = [];
   bool _isLoading = false;
 
+  String? errorMessage;
+
   @override
   void initState() {
     super.initState();
@@ -35,14 +37,23 @@ class _StudentListState extends State<StudentList> {
   Future<void> fetchStudents() async {
     final response = await api.studentIndex();
 
-    if (response.$1 == 200) {
+    try {
+      if (response.$1 == 200) {
+        setState(() {
+          students = response.$2.students!;
+          tags = response.$2.tags!;
+          _filteredStudents = students;
+          errorMessage = null;
+        });
+      } else {
+        setState(() {
+          errorMessage = 'Failed to load student data: ${response.$1}';
+        });
+      }
+    } catch (e) {
       setState(() {
-        students = response.$2.students!;
-        tags = response.$2.tags!;
-        _filteredStudents = students;
+        errorMessage;
       });
-    } else {
-      throw Exception('Failed to load student data: ${response.$1}');
     }
   }
 
@@ -167,6 +178,8 @@ class _StudentListState extends State<StudentList> {
           ? const Center(
               child: CircularProgressIndicator(color: Colors.blueGrey),
             )
+          : errorMessage != null
+          ? Center(child: Text(errorMessage!))
           : ListView.builder(
               itemCount: _filteredStudents.length,
               itemBuilder: (context, index) {
