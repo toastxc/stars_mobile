@@ -25,7 +25,7 @@ class API {
   Future<http_auth.BasicAuthClient?> login() async {
     client = http_auth.BasicAuthClient(username, password);
 
-    var res = await signin(deviceToken!);
+    var res = await signin(deviceToken ?? '');
     id = res.$2;
 
     return client;
@@ -99,9 +99,12 @@ class API {
 
     final response = await client!.get(Uri.parse(uri));
 
-    return (
-      response.statusCode,
-      WhoamiResult.fromJson(jsonDecode(response.body)).id!,
-    );
+    if (response.statusCode != 200) {
+      return (response.statusCode, -1);
+    }
+
+    final result = WhoamiResult.fromJson(jsonDecode(response.body)).id ?? -1;
+
+    return (response.statusCode, result);
   }
 }
