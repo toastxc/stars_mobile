@@ -43,6 +43,7 @@ dependencies:
   hexcolorconvert: ^0.0.1
   firebase_core: ^5.1.0
   firebase_messaging: ^17.0.1
+  material_ui: ^1.11.1
 
 dev_dependencies:
   flutter_test:
