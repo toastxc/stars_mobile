@@ -86,7 +86,7 @@ void main() {
     );
 
     testWidgets(
-      'The app opens New Note dialog (FloatingActionButton) and submits a note',
+      'The app opens New reminder dialog (FloatingActionButton) and submits a reminder',
       (WidgetTester tester) async {
         final mockApi = MockAPI(fakeStatusCode: 200);
         mockApi.id = 7;
