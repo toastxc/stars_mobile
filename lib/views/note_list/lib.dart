@@ -247,38 +247,53 @@ class _NoteListState extends State<NoteList> {
       builder: (BuildContext context) {
         return AlertDialog(
           title: const Text('New Reminder'),
-          content: TextFormField(
-            maxLines: null,
-            controller: text,
-            enableSuggestions: false,
-            autocorrect: false,
-            decoration: const InputDecoration(border: UnderlineInputBorder()),
+          content: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: 120.0),
+            child: Column(
+              children: [
+                TextFormField(
+                  maxLines: null,
+                  controller: text,
+                  enableSuggestions: true,
+                  autocorrect: true,
+
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    labelText: "Message",
+                  ),
+                ),
+                Spacer(flex: 1),
+
+                TextFormField(
+                  maxLines: null,
+                  controller: text,
+                  enableSuggestions: true,
+                  autocorrect: true,
+
+                  decoration: const InputDecoration(
+                    border: OutlineInputBorder(),
+                    labelText: "Message",
+                  ),
+                ),
+                Spacer(flex: 1),
+
+                InputDatePickerFormField(
+                  initialDate: DateTime.now(),
+                  firstDate: DateTime.now(),
+                  lastDate: DateTime(2050),
+                ),
+              ],
+            ),
           ),
           actions: <Widget>[
             TextButton(
               style: TextButton.styleFrom(
                 textStyle: Theme.of(context).textTheme.labelLarge,
               ),
+
               child: const Text('Submit'),
               onPressed: () async {
                 Navigator.of(context).pop();
-
-                var res = await api.noteStore(student!.id!, text.text);
-
-                // poll lecturers if we have not authored any notes.
-                bool contains_us = false;
-                notes.forEach((note) {
-                  if (note.lecturerId == api.id) {
-                    contains_us = true;
-                  }
-                });
-
-                await fetchNotes();
-                if (!contains_us) {
-                  await fetchLecturers();
-                }
-
-                setState(() {});
               },
             ),
           ],
