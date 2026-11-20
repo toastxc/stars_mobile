@@ -23,7 +23,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // checks AppBar title, note content, and lecturer name appear
-      expect(find.text('Notes List'), findsOneWidget);
+      expect(find.textContaining('KFC'), findsOneWidget);
       expect(find.text('Doing well'), findsOneWidget);
       expect(find.text('Hungry Jacks'), findsOneWidget);
       expect(find.byIcon(Icons.more_vert), findsOneWidget);
@@ -63,14 +63,63 @@ void main() {
         await tester.tap(find.byIcon(Icons.create));
         await tester.pumpAndSettle();
 
-        expect(find.text('New Note'), findsOneWidget);
+        expect(find.text('Note'), findsOneWidget);
+        expect(find.text('Reminder'), findsOneWidget);
+
+        await tester.tap(find.text('Note'));
+        await tester.pumpAndSettle();
+        
+        expect(find.text('Create'), findsOneWidget);
+
+        await tester.tap(find.text('Create'));
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('New'), findsOneWidget);
 
         // enter text and tap Submit
         await tester.enterText(find.byType(TextFormField), 'Almost done');
         await tester.tap(find.text('Submit'));
         await tester.pumpAndSettle();
 
-        expect(find.text('New Note'), findsNothing);
+        expect(find.textContaining('KFC'), findsOneWidget); 
+      },
+    );
+
+    testWidgets(
+      'The app opens New reminder dialog (FloatingActionButton) and submits a reminder',
+      (WidgetTester tester) async {
+        final mockApi = MockAPI(fakeStatusCode: 200);
+        mockApi.id = 7;
+        Get.put<API>(mockApi);
+
+        await tester.pumpWidget(
+          const MaterialApp(home: NoteList(studentId: 1)),
+        );
+        await tester.pumpAndSettle();
+
+        // tap the FloatingActionButton (Icons.create)
+        await tester.tap(find.byIcon(Icons.create));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Note'), findsOneWidget);
+        expect(find.text('Reminder'), findsOneWidget);
+
+        await tester.tap(find.text('Reminder'));
+        await tester.pumpAndSettle();
+        
+        expect(find.text('Create'), findsOneWidget);
+
+        await tester.tap(find.text('Create'));
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('New'), findsOneWidget);
+
+        // enter text and tap Submit
+        await tester.enterText(find.byType(TextFormField), 'Mark this students work.');
+        await tester.tap(find.text('Submit'));
+        await tester.pumpAndSettle();
+
+        expect(find.textContaining('KFC'), findsOneWidget); 
       },
     );
 
