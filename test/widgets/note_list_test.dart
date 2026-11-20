@@ -68,7 +68,7 @@ void main() {
 
         await tester.tap(find.text('Note'));
         await tester.pumpAndSettle();
-        
+
         expect(find.text('Create'), findsOneWidget);
 
         await tester.tap(find.text('Create'));
@@ -81,7 +81,7 @@ void main() {
         await tester.tap(find.text('Submit'));
         await tester.pumpAndSettle();
 
-        expect(find.textContaining('KFC'), findsOneWidget); 
+        expect(find.textContaining('KFC'), findsOneWidget);
       },
     );
 
@@ -106,7 +106,7 @@ void main() {
 
         await tester.tap(find.text('Reminder'));
         await tester.pumpAndSettle();
-        
+
         expect(find.text('Create'), findsOneWidget);
 
         await tester.tap(find.text('Create'));
@@ -115,11 +115,14 @@ void main() {
         expect(find.textContaining('New'), findsOneWidget);
 
         // enter text and tap Submit
-        await tester.enterText(find.byType(TextFormField), 'Mark this students work.');
+        await tester.enterText(
+          find.byType(TextFormField),
+          'Mark this students work.',
+        );
         await tester.tap(find.text('Submit'));
         await tester.pumpAndSettle();
 
-        expect(find.textContaining('KFC'), findsOneWidget); 
+        expect(find.textContaining('KFC'), findsOneWidget);
       },
     );
 

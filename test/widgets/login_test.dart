@@ -29,10 +29,16 @@ void main() {
 
         // enter username and password to the TextFormFields
 
-        await tester.enterText(find.widgetWithText(TextField, "Username"), 'test_user');
+        await tester.enterText(
+          find.widgetWithText(TextField, "Username"),
+          'test_user',
+        );
         await tester.pumpAndSettle();
 
-        await tester.enterText(find.widgetWithText(TextField, "Password"), 'test_password');
+        await tester.enterText(
+          find.widgetWithText(TextField, "Password"),
+          'test_password',
+        );
         await tester.pumpAndSettle();
 
         await tester.tap(find.text('submit'));
