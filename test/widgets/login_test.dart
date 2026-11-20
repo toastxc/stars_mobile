@@ -24,16 +24,16 @@ void main() {
         // checks if the logged-out form renders
         expect(find.text('Welcome.'), findsOneWidget);
         expect(find.text('Please, enter details below.'), findsOneWidget);
+        expect(find.widgetWithText(TextField, "Username"), findsOneWidget);
+        expect(find.widgetWithText(TextField, "Password"), findsOneWidget);
 
         // enter username and password to the TextFormFields
-        await tester.enterText(
-          find.widgetWithText(TextFormField, 'Username'),
-          'test_user',
-        );
-        await tester.enterText(
-          find.widgetWithText(TextFormField, 'Password'),
-          'test_password',
-        );
+
+        await tester.enterText(find.widgetWithText(TextField, "Username"), 'test_user');
+        await tester.pumpAndSettle();
+
+        await tester.enterText(find.widgetWithText(TextField, "Password"), 'test_password');
+        await tester.pumpAndSettle();
 
         await tester.tap(find.text('submit'));
         await tester.pumpAndSettle();
