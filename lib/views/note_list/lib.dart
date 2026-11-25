@@ -248,7 +248,7 @@ class _NoteListState extends State<NoteList> {
         return AlertDialog(
           title: const Text('New Reminder'),
           content: ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: 120.0),
+            constraints: BoxConstraints(maxHeight: 170.0),
             child: Column(
               children: [
                 TextFormField(
@@ -259,7 +259,7 @@ class _NoteListState extends State<NoteList> {
 
                   decoration: const InputDecoration(
                     border: OutlineInputBorder(),
-                    labelText: "Message",
+                    labelText: "Message Title",
                   ),
                 ),
                 Spacer(flex: 1),
@@ -272,7 +272,7 @@ class _NoteListState extends State<NoteList> {
 
                   decoration: const InputDecoration(
                     border: OutlineInputBorder(),
-                    labelText: "Message",
+                    labelText: "Message Body",
                   ),
                 ),
                 Spacer(flex: 1),

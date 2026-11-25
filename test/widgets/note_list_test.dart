@@ -116,9 +116,21 @@ void main() {
 
         // enter text and tap Submit
         await tester.enterText(
-          find.byType(TextFormField),
+          find.widgetWithText(TextFormField, 'Message Title'),
+          'Marking.',
+        );
+
+        await tester.enterText(
+          find.widgetWithText(TextFormField, 'Message Body'),
           'Mark this students work.',
         );
+
+        await tester.enterText(
+          find.byType(InputDatePickerFormField),
+          '7/7/2028',
+        );
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+
         await tester.tap(find.text('Submit'));
         await tester.pumpAndSettle();
 
