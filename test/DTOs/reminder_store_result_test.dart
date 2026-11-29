@@ -7,8 +7,8 @@ void main() {
       'reminder': {
         'student_id': 108,
         'lecturer_id': 4,
-        'reminder_date': DateTime(2027, 12, 12),
-        'content': 'Make sure student does not fall behind.',
+        'date_time': DateTime(2027, 12, 12),
+        'reason': 'Make sure student does not fall behind.',
         'id': 25,
       },
     };
@@ -23,8 +23,8 @@ void main() {
       final reminder = result.reminder!;
       expect(reminder.studentId, 108);
       expect(reminder.lecturerId, 4);
-      expect(reminder.reminderDate, DateTime(2027, 12, 12));
-      expect(reminder.content, 'Make sure student does not fall behind.');
+      expect(reminder.dateTime, DateTime(2027, 12, 12));
+      expect(reminder.reason, 'Make sure student does not fall behind.');
       expect(reminder.id, 25);
     });
 
@@ -36,8 +36,11 @@ void main() {
       // checks if  map outputs match snake_case JSON
       expect(outputMap['reminder']['student_id'], 108);
       expect(outputMap['reminder']['lecturer_id'], 4);
-      expect(outputMap['reminder']['reminder_date'], DateTime(2027, 12, 12));
-      expect(outputMap['reminder']['content'], 'Make sure student does not fall behind.');
+      expect(outputMap['reminder']['date_time'], DateTime(2027, 12, 12));
+      expect(
+        outputMap['reminder']['reason'],
+        'Make sure student does not fall behind.',
+      );
       expect(outputMap['reminder']['id'], 25);
     });
 
@@ -51,4 +54,3 @@ void main() {
     });
   });
 }
-

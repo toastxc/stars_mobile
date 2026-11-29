@@ -141,7 +141,7 @@ class MockAPI extends API {
     return (fakeStatusCode, NoteStoreResult());
   }
 
-    @override
+  @override
   Future<(int, ReminderStoreResult)> reminderStore(
     int studentId,
     String content,
@@ -181,7 +181,10 @@ class MockAPI extends API {
   }
 
   @override
-  Future<(int, ReminderStoreResult)> reminderEdit(int noteId, String content) async {
+  Future<(int, ReminderStoreResult)> reminderEdit(
+    int noteId,
+    String content,
+  ) async {
     if (fakeStatusCode == 200) {
       return (
         200,
@@ -197,7 +200,6 @@ class MockAPI extends API {
     }
     return (fakeStatusCode, ReminderStoreResult());
   }
-
 
   @override
   Future<(int, LecturersResult)> lecturersGet(List<int> list) async {

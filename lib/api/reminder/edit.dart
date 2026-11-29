@@ -1,15 +1,15 @@
 class ReminderEditBody {
-  String? content;
+  String? reason;
 
-  ReminderEditBody({this.content});
+  ReminderEditBody({this.reason});
 
   ReminderEditBody.fromJson(Map<String, dynamic> json) {
-    content = json['content'];
+    reason = json['reason'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['content'] = content;
+    data['reason'] = reason;
     return data;
   }
 }

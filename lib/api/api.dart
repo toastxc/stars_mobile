@@ -84,32 +84,41 @@ class API {
     );
   }
 
-  Future<(int, ReminderStoreResult)> reminderStore(
+  Future<(int, ReminderStoreResult?)> reminderStore(
     int studentId,
-    String content,
+    String reason,
   ) async {
     final response = await client!.post(
       Uri.parse("$url/reminders?student_id=$studentId"),
-      body: ReminderEditBody(content: content).toJson(),
+      body: ReminderEditBody(reason: reason).toJson(),
     );
-    return (
-      response.statusCode,
-      ReminderStoreResult.fromJson(jsonDecode(response.body)),
-    );
+    if (response.statusCode >= 200 && response.statusCode < 300) {
+      return (
+        response.statusCode,
+        ReminderStoreResult.fromJson(jsonDecode(response.body)),
+      );
+    } else {
+      return (response.statusCode, null);
+    }
   }
 
   Future<(int, ReminderDestroyResult)> reminderDelete(int studentId) async {
-    final response = await client!.delete(Uri.parse("$url/reminders/$studentId"));
+    final response = await client!.delete(
+      Uri.parse("$url/reminders/$studentId"),
+    );
     return (
       response.statusCode,
       ReminderDestroyResult.fromJson(jsonDecode(response.body)),
     );
   }
 
-  Future<(int, ReminderStoreResult)> reminderEdit(int studentId, String content) async {
+  Future<(int, ReminderStoreResult)> reminderEdit(
+    int reminderId,
+    String reason,
+  ) async {
     final response = await client!.put(
-      Uri.parse("$url/reminders/$studentId"),
-      body: ReminderEditBody(content: content).toJson(),
+      Uri.parse("$url/reminders/$reminderId"),
+      body: ReminderEditBody(reason: reason).toJson(),
     );
     return (
       response.statusCode,

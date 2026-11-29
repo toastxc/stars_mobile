@@ -5,8 +5,7 @@ class ReminderDestroyResult {
 
   ReminderDestroyResult.fromJson(Map<String, dynamic> json) {
     student = json['student'] != null
-        ? Student.fromJson(json['student'])
-        : null;
+        ? Student.fromJson(json['student']) : null;
   }
 
   Map<String, dynamic> toJson() {

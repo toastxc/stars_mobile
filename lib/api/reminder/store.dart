@@ -4,7 +4,8 @@ class ReminderStoreResult {
   ReminderStoreResult({this.reminder});
 
   ReminderStoreResult.fromJson(Map<String, dynamic> json) {
-    reminder = json['reminder'] != null ? Reminder.fromJson(json['reminder']) : null;
+    reminder = json['reminder'] != null
+      ? Reminder.fromJson(json['reminder']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -14,23 +15,23 @@ class ReminderStoreResult {
     }
     return data;
   }
-
 }
 
 class Reminder {
   int? studentId;
   int? lecturerId;
-  DateTime? reminderDate;
-  String? content;
+  DateTime? dateTime;
+  String? reason;
   int? id;
 
-  Reminder({this.studentId, this.lecturerId, this.reminderDate, this.content, this.id});
+  Reminder({this.studentId, this.lecturerId, this.dateTime, this.reason, this.id});
 
   Reminder.fromJson(Map<String, dynamic> json) {
     studentId = json['student_id'];
     lecturerId = json['lecturer_id'];
-    reminderDate = json['reminder_date'];
-    content = json['content'];
+    dateTime = json['date_time'] != null
+      ? DateTime.parse(json['date_time']) : null;
+    reason = json['reason'];
     id = json['id'];
   }
 
@@ -38,8 +39,8 @@ class Reminder {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['student_id'] = studentId;
     data['lecturer_id'] = lecturerId;
-    data['reminder_date'] = reminderDate;
-    data['content'] = content;
+    data['date_time'] = dateTime?.toIso8601String();
+    data['reason'] = reason;
     data['id'] = id;
     return data;
   }

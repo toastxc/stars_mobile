@@ -10,7 +10,7 @@ void main() {
     test('fromJson converts JSON map to a NoteEditBody object', () {
       final result = ReminderEditBody.fromJson(mockJson);
 
-      expect(result.content, 'This is the updated note text');
+      expect(result.reason, 'This is the updated note text');
     });
 
     test('toJson converts the NoteEditBody object back to Maps', () {
@@ -28,7 +28,7 @@ void main() {
 
       final result = ReminderEditBody.fromJson(emptyJson);
 
-      expect(result.content, isNull);
+      expect(result.reason, isNull);
     });
   });
 }

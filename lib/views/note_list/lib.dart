@@ -1,6 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
+import 'package:stars_mobile/api/reminder/store.dart';
 import 'package:stars_mobile/api/student/show.dart';
+import 'package:stars_mobile/views/note_list/rlib.dart';
 import '../../api/api.dart';
 
 enum Choose { note, reminder }
@@ -18,6 +20,7 @@ class _NoteListState extends State<NoteList> {
   final api = Get.find<API>();
 
   List<Notes> notes = [];
+  List<Reminder> reminders = [];
   Student? student;
   bool loading = true;
   Map<int, String> lecturers = {};
@@ -31,7 +34,6 @@ class _NoteListState extends State<NoteList> {
   Future<void> builder() async {
     await fetchNotes();
     await fetchLecturers();
-
     setState(() {});
   }
 
@@ -76,7 +78,7 @@ class _NoteListState extends State<NoteList> {
     }
   }
 
-  // ----------------------- DIALOGS -----------------------
+  // ----------------------- NOTE DIALOGS -----------------------
   Future<void> _dialogDelete(BuildContext context, Notes note, API api) {
     return showDialog<void>(
       context: context,
@@ -239,8 +241,11 @@ class _NoteListState extends State<NoteList> {
     );
   }
 
+  // ----------------------- REMINDER DIALOGS -----------------------
+
   Future<void> _dialogCreateReminder(BuildContext context, API api) {
-    late final text = TextEditingController(text: "");
+    late final titleText = TextEditingController(text: "");
+    late final bodyText = TextEditingController(text: "");
 
     return showDialog<void>(
       context: context,
@@ -248,12 +253,12 @@ class _NoteListState extends State<NoteList> {
         return AlertDialog(
           title: const Text('New Reminder'),
           content: ConstrainedBox(
-            constraints: BoxConstraints(maxHeight: 170.0),
+            constraints: BoxConstraints(maxHeight: 160.0),
             child: Column(
               children: [
-                TextFormField(
+                /* TextFormField(
                   maxLines: null,
-                  controller: text,
+                  controller: titleText,
                   enableSuggestions: true,
                   autocorrect: true,
 
@@ -262,17 +267,17 @@ class _NoteListState extends State<NoteList> {
                     labelText: "Message Title",
                   ),
                 ),
-                Spacer(flex: 1),
+                Spacer(flex: 2), */
 
                 TextFormField(
                   maxLines: null,
-                  controller: text,
+                  controller: bodyText,
                   enableSuggestions: true,
                   autocorrect: true,
 
                   decoration: const InputDecoration(
                     border: OutlineInputBorder(),
-                    labelText: "Message Body",
+                    labelText: "Message",
                   ),
                 ),
                 Spacer(flex: 1),
@@ -295,13 +300,15 @@ class _NoteListState extends State<NoteList> {
               onPressed: () async {
                 Navigator.of(context).pop();
 
-                final sID = (student!.id!);
-
-                var _ = await api.reminderStore(sID, text.text);
+                var res1 = await api.reminderStore(
+                  student!.id!,
+                  titleText.text,
+                );
+                var res2 = await api.reminderStore(student!.id!, bodyText.text);
 
                 // poll lecturers if we have not authored any notes or reminders.
                 bool contains_us = false;
-                notes.forEach((reminder) {
+                reminders.forEach((reminder) {
                   if (reminder.lecturerId == api.id) {
                     contains_us = true;
                   }
@@ -338,38 +345,48 @@ class _NoteListState extends State<NoteList> {
         ),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.arrow_forward),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => ReminderList(studentId: student?.id)),
+              );
+            },
+          )
+        ],
       ),
       body: Center(
         child: ListView.builder(
           itemCount: notes.length,
           itemBuilder: (context, index) {
             final note = notes[index];
-
             MenuAnchor? trailing;
             Color? color;
             if (note.lecturerId == api.id) {
               trailing = MenuAnchor(
                 builder:
                     (
-                      BuildContext context,
-                      MenuController controller,
-                      Widget? child,
+                    BuildContext context,
+                    MenuController controller,
+                    Widget? child,
                     ) {
-                      return IconButton(
-                        onPressed: () {
-                          if (controller.isOpen) {
-                            controller.close();
-                          } else {
-                            controller.open();
-                          }
-                        },
-                        icon: const Icon(Icons.more_vert),
-                        tooltip: 'Show menu',
-                      );
+                  return IconButton(
+                    onPressed: () {
+                      if (controller.isOpen) {
+                        controller.close();
+                      } else {
+                        controller.open();
+                      }
                     },
+                    icon: const Icon(Icons.more_vert),
+                    tooltip: 'Show menu',
+                  );
+                },
                 menuChildren: List<MenuItemButton>.generate(
                   2,
-                  (int index) => MenuItemButton(
+                      (int index) => MenuItemButton(
                     onPressed: () {
                       switch (index) {
                         case 0:
