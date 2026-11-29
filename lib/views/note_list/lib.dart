@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:stars_mobile/api/student/show.dart';
 import '../../api/api.dart';
@@ -294,6 +294,25 @@ class _NoteListState extends State<NoteList> {
               child: const Text('Submit'),
               onPressed: () async {
                 Navigator.of(context).pop();
+
+                final sID = (student!.id!);
+
+                var _ = await api.reminderStore(sID, text.text);
+
+                // poll lecturers if we have not authored any notes or reminders.
+                bool contains_us = false;
+                notes.forEach((reminder) {
+                  if (reminder.lecturerId == api.id) {
+                    contains_us = true;
+                  }
+                });
+
+                await fetchNotes();
+                if (!contains_us) {
+                  await fetchLecturers();
+                }
+
+                setState(() {});
               },
             ),
           ],

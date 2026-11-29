@@ -1,9 +1,8 @@
 // the API uses http basic_auth, where the username and password are sent with each request.
 // the app does not 'login' but this page is useful irrespective.
 
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
 import 'package:stars_mobile/main.dart';

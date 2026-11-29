@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
 import 'package:stars_mobile/api/api.dart';
 import 'package:stars_mobile/main.dart';
 import 'package:stars_mobile/views/login.dart';
-import '../mockAPI.dart';
+import '../mock_api.dart';
 
 void main() {
   group('Login Widget Tests', () {

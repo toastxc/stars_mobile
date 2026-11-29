@@ -3,6 +3,9 @@ import 'package:stars_mobile/api/api.dart';
 import 'package:stars_mobile/api/lecturer/query.dart';
 import 'package:stars_mobile/api/note/destroy.dart';
 import 'package:stars_mobile/api/note/store.dart';
+import 'package:stars_mobile/api/reminder/destroy.dart';
+import 'package:stars_mobile/api/reminder/edit.dart';
+import 'package:stars_mobile/api/reminder/store.dart';
 import 'package:stars_mobile/api/student/index.dart';
 import 'package:stars_mobile/api/student/show.dart';
 
@@ -137,6 +140,64 @@ class MockAPI extends API {
     }
     return (fakeStatusCode, NoteStoreResult());
   }
+
+    @override
+  Future<(int, ReminderStoreResult)> reminderStore(
+    int studentId,
+    String content,
+  ) async {
+    if (fakeStatusCode == 200) {
+      return (
+        200,
+        ReminderStoreResult.fromJson({
+          'note': {
+            'student_id': studentId,
+            'lecturer_id': 99,
+            'content': content,
+            'id': 10,
+          },
+        }),
+      );
+    }
+    return (fakeStatusCode, ReminderStoreResult());
+  }
+
+  @override
+  Future<(int, ReminderDestroyResult)> reminderDelete(int noteId) async {
+    if (fakeStatusCode == 200) {
+      return (
+        200,
+        ReminderDestroyResult.fromJson({
+          'note': {
+            'student_id': 108,
+            'lecturer_id': 4,
+            'content': 'This note was deleted',
+            'id': noteId,
+          },
+        }),
+      );
+    }
+    return (fakeStatusCode, ReminderDestroyResult());
+  }
+
+  @override
+  Future<(int, ReminderStoreResult)> reminderEdit(int noteId, String content) async {
+    if (fakeStatusCode == 200) {
+      return (
+        200,
+        ReminderStoreResult.fromJson({
+          'note': {
+            'student_id': 108,
+            'lecturer_id': 4,
+            'content': content,
+            'id': noteId,
+          },
+        }),
+      );
+    }
+    return (fakeStatusCode, ReminderStoreResult());
+  }
+
 
   @override
   Future<(int, LecturersResult)> lecturersGet(List<int> list) async {
