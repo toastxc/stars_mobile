@@ -80,8 +80,8 @@ class _ReminderListState extends State<ReminderList> {
   // ----------------------- REMINDER DIALOGS -----------------------
 
   Future<void> _dialogCreateReminder(BuildContext context, API api) {
-    late final titleText = TextEditingController(text: "");
-    late final bodyText = TextEditingController(text: "");
+    late final text = TextEditingController(text: "");
+    DateTime selectedDate = DateTime.now();
 
     return showDialog<void>(
       context: context,
@@ -92,22 +92,9 @@ class _ReminderListState extends State<ReminderList> {
             constraints: BoxConstraints(maxHeight: 160.0),
             child: Column(
               children: [
-                /* TextFormField(
-                  maxLines: null,
-                  controller: titleText,
-                  enableSuggestions: true,
-                  autocorrect: true,
-
-                  decoration: const InputDecoration(
-                    border: OutlineInputBorder(),
-                    labelText: "Message Title",
-                  ),
-                ),
-                Spacer(flex: 2), */
-
                 TextFormField(
                   maxLines: null,
-                  controller: bodyText,
+                  controller: text,
                   enableSuggestions: true,
                   autocorrect: true,
 
@@ -122,6 +109,9 @@ class _ReminderListState extends State<ReminderList> {
                   initialDate: DateTime.now(),
                   firstDate: DateTime.now(),
                   lastDate: DateTime(2050),
+                  onDateSaved: (date) {
+                    selectedDate = date;
+                  },
                 ),
               ],
             ),
@@ -136,11 +126,12 @@ class _ReminderListState extends State<ReminderList> {
               onPressed: () async {
                 Navigator.of(context).pop();
 
-                var res1 = await api.reminderStore(
+                await api.reminderStore(
                   student!.id!,
-                  titleText.text,
+                  text.text,
+                  selectedDate.toIso8601String(),
                 );
-                var res2 = await api.reminderStore(student!.id!, bodyText.text);
+
 
                 // poll lecturers if we have not authored any notes or reminders.
                 bool contains_us = false;

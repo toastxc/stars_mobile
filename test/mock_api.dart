@@ -142,18 +142,19 @@ class MockAPI extends API {
   }
 
   @override
-  Future<(int, ReminderStoreResult)> reminderStore(
+  Future<(int, ReminderStoreResult?)> reminderStore(
     int studentId,
-    String content,
+    String reason,
+    String iso8601string,
   ) async {
     if (fakeStatusCode == 200) {
       return (
         200,
         ReminderStoreResult.fromJson({
-          'note': {
+          'reminder': {
             'student_id': studentId,
             'lecturer_id': 99,
-            'content': content,
+            'reason': reason,
             'id': 10,
           },
         }),
@@ -163,16 +164,16 @@ class MockAPI extends API {
   }
 
   @override
-  Future<(int, ReminderDestroyResult)> reminderDelete(int noteId) async {
+  Future<(int, ReminderDestroyResult)> reminderDelete(int reminderId) async {
     if (fakeStatusCode == 200) {
       return (
         200,
         ReminderDestroyResult.fromJson({
-          'note': {
+          'reminder': {
             'student_id': 108,
             'lecturer_id': 4,
-            'content': 'This note was deleted',
-            'id': noteId,
+            'reason': 'This note was deleted',
+            'id': reminderId,
           },
         }),
       );
@@ -182,18 +183,18 @@ class MockAPI extends API {
 
   @override
   Future<(int, ReminderStoreResult)> reminderEdit(
-    int noteId,
+    int reminderId,
     String content,
   ) async {
     if (fakeStatusCode == 200) {
       return (
         200,
         ReminderStoreResult.fromJson({
-          'note': {
+          'reminder': {
             'student_id': 108,
             'lecturer_id': 4,
-            'content': content,
-            'id': noteId,
+            'reason': content,
+            'id': reminderId,
           },
         }),
       );

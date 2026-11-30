@@ -115,13 +115,9 @@ void main() {
         expect(find.textContaining('New'), findsOneWidget);
 
         // enter text and tap Submit
-        await tester.enterText(
-          find.widgetWithText(TextFormField, 'Message Title'),
-          'Marking.',
-        );
 
         await tester.enterText(
-          find.widgetWithText(TextFormField, 'Message Body'),
+          find.widgetWithText(TextFormField, 'Message'),
           'Mark this students work.',
         );
 

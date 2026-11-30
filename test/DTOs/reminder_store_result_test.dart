@@ -7,7 +7,7 @@ void main() {
       'reminder': {
         'student_id': 108,
         'lecturer_id': 4,
-        'date_time': DateTime(2027, 12, 12),
+        'date_time': DateTime(2027, 12, 12).toIso8601String(),
         'reason': 'Make sure student does not fall behind.',
         'id': 25,
       },
@@ -36,7 +36,10 @@ void main() {
       // checks if  map outputs match snake_case JSON
       expect(outputMap['reminder']['student_id'], 108);
       expect(outputMap['reminder']['lecturer_id'], 4);
-      expect(outputMap['reminder']['date_time'], DateTime(2027, 12, 12));
+      expect(
+        outputMap['reminder']['date_time'],
+        DateTime(2027, 12, 12).toIso8601String(),
+      );
       expect(
         outputMap['reminder']['reason'],
         'Make sure student does not fall behind.',
