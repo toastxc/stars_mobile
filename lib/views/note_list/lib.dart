@@ -142,12 +142,15 @@ class _NoteListState extends State<NoteList> {
               ),
               child: const Text('Submit'),
               onPressed: () async {
-                Navigator.of(context).pop();
-                print(text.text);
+                if (text.text.isEmpty) {
+                } else {
+                  Navigator.of(context).pop();
+                  print(text.text);
 
-                var res = await api.noteEdit(note.id!, text.text);
-                print(res.$1);
-                await fetchNotes();
+                  var res = await api.noteEdit(note.id!, text.text);
+                  print(res.$1);
+                  await fetchNotes();
+                }
               },
             ),
           ],
@@ -178,24 +181,27 @@ class _NoteListState extends State<NoteList> {
               ),
               child: const Text('Submit'),
               onPressed: () async {
-                Navigator.of(context).pop();
+                if (text.text.isEmpty) {
+                } else {
+                  Navigator.of(context).pop();
 
-                var res = await api.noteStore(student!.id!, text.text);
+                  var res = await api.noteStore(student!.id!, text.text);
 
-                // poll lecturers if we have not authored any notes.
-                bool contains_us = false;
-                notes.forEach((note) {
-                  if (note.lecturerId == api.id) {
-                    contains_us = true;
+                  // poll lecturers if we have not authored any notes.
+                  bool contains_us = false;
+                  notes.forEach((note) {
+                    if (note.lecturerId == api.id) {
+                      contains_us = true;
+                    }
+                  });
+
+                  await fetchNotes();
+                  if (!contains_us) {
+                    await fetchLecturers();
                   }
-                });
 
-                await fetchNotes();
-                if (!contains_us) {
-                  await fetchLecturers();
+                  setState(() {});
                 }
-
-                setState(() {});
               },
             ),
           ],
@@ -286,6 +292,7 @@ class _NoteListState extends State<NoteList> {
                 Spacer(flex: 1),
 
                 InputDatePickerFormField(
+                  acceptEmptyDate: true,
                   initialDate: DateTime.now(),
                   firstDate: DateTime.now(),
                   lastDate: DateTime(2050),
@@ -304,25 +311,31 @@ class _NoteListState extends State<NoteList> {
 
               child: const Text('Submit'),
               onPressed: () async {
-                Navigator.of(context).pop();
-                print(
-                  " ${student!.id!}  ${text.text}  ${selectedDate.toString()} ",
-                );
-                var result = await api.reminderStore(
-                  student!.id!,
-                  text.text,
-                  selectedDate.toString(),
-                );
+                print('test');
+                print(selectedDate);
 
-                // poll lecturers if we have not authored any notes or reminders.
-                bool contains_us = false;
+                if (text.text.isEmpty || selectedDate.toString().isEmpty) {
+                } else {
+                  Navigator.of(context).pop();
+                  print(
+                    " ${student!.id!}  ${text.text}  ${selectedDate.toString()} ",
+                  );
+                  var result = await api.reminderStore(
+                    student!.id!,
+                    text.text,
+                    selectedDate.toString(),
+                  );
 
-                await fetchReminders();
-                if (!contains_us) {
-                  await fetchLecturers();
+                  // poll lecturers if we have not authored any notes or reminders.
+                  bool contains_us = false;
+
+                  await fetchReminders();
+                  if (!contains_us) {
+                    await fetchLecturers();
+                  }
+
+                  setState(() {});
                 }
-
-                setState(() {});
               },
             ),
           ],
