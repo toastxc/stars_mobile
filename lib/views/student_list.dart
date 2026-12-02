@@ -180,41 +180,32 @@ class _StudentListState extends State<StudentList> {
               itemBuilder: (context, index) {
                 final student = _filteredStudents[index];
 
-                Card? tagUi;
+                List<Widget> tagsUi = [];
 
-                if (student.tags != null && student.tags!.isNotEmpty) {
-                  final color = student.tags!
-                      .map((id) => tags.firstWhere((tag) => tag.id == id).color)
-                      .join(' ,')
-                      .toColor();
+                student.tags!.forEach((tag_id) {
+                  var tag = tags.firstWhere((tag) => tag.id == tag_id);
 
-                  tagUi = Card(
-                    elevation: 2,
-                    child: Container(
-                      padding: EdgeInsets.only(
-                        left: 7,
-                        right: 7,
-                        top: 3,
-                        bottom: 3,
-                      ),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(5.0),
-                        color: color,
-                      ),
-                      child: SizedBox(
-                        child: Text(
-                          student.tags!
-                              .map(
-                                (id) =>
-                                    tags.firstWhere((tag) => tag.id == id).text,
-                              )
-                              .join(' ,'),
-                          textAlign: TextAlign.center,
+                  tagsUi.add(
+                    Card(
+                      color: tag.color!.toColor(),
+                      elevation: 2,
+                      child: Container(
+                        padding: EdgeInsets.only(
+                          left: 7,
+                          right: 7,
+                          top: 3,
+                          bottom: 3,
+                        ),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(5.0),
+                        ),
+                        child: SizedBox(
+                          child: Text(tag.text!, textAlign: TextAlign.center),
                         ),
                       ),
                     ),
                   );
-                }
+                });
 
                 return Card(
                   child: ListTile(
@@ -232,7 +223,14 @@ class _StudentListState extends State<StudentList> {
                         '${student.givenName!} ${student.familyName!} (${student.id!})',
                       ),
                     ),
-                    trailing: tagUi,
+                    trailing: Container(
+                      alignment: AlignmentGeometry.centerRight,
+                      constraints: BoxConstraints(maxWidth: 250),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: tagsUi,
+                      ),
+                    ),
                   ),
                 );
               },
