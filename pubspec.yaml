@@ -41,7 +41,7 @@ dependencies:
   http_auth: ^1.0.5
   get: ^4.7.3
   hexcolorconvert: ^0.0.1
-  firebase_core: ^5.1.0
+  firebase_core: ^5.2.0
   firebase_messaging: ^17.0.1
   material_ui: ^1.11.1
 
