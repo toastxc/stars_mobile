@@ -308,11 +308,14 @@ class _NoteListState extends State<NoteList> {
               onPressed: () async {
                 Navigator.of(context).pop();
 
-                await api.reminderStore(
+                var result = await api.reminderStore(
                   student!.id!,
                   text.text,
                   selectedDate.toIso8601String(),
                 );
+
+                print('test');
+                print(result);
 
 
                 // poll lecturers if we have not authored any notes or reminders.
@@ -355,15 +358,15 @@ class _NoteListState extends State<NoteList> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         centerTitle: true,
         actions: [
-          IconButton(
-            icon: const Icon(Icons.arrow_forward),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => ReminderList(studentId: student?.id)),
-              );
-            },
-          )
+          // IconButton(
+          //   icon: const Icon(Icons.arrow_forward),
+          //   onPressed: () {
+          //     Navigator.push(
+          //       context,
+          //       MaterialPageRoute(builder: (_) => ReminderList(studentId: student?.id)),
+          //     );
+          //   },
+          // )
         ],
       ),
       body: Center(
@@ -377,25 +380,25 @@ class _NoteListState extends State<NoteList> {
               trailing = MenuAnchor(
                 builder:
                     (
-                    BuildContext context,
-                    MenuController controller,
-                    Widget? child,
+                      BuildContext context,
+                      MenuController controller,
+                      Widget? child,
                     ) {
-                  return IconButton(
-                    onPressed: () {
-                      if (controller.isOpen) {
-                        controller.close();
-                      } else {
-                        controller.open();
-                      }
+                      return IconButton(
+                        onPressed: () {
+                          if (controller.isOpen) {
+                            controller.close();
+                          } else {
+                            controller.open();
+                          }
+                        },
+                        icon: const Icon(Icons.more_vert),
+                        tooltip: 'Show menu',
+                      );
                     },
-                    icon: const Icon(Icons.more_vert),
-                    tooltip: 'Show menu',
-                  );
-                },
                 menuChildren: List<MenuItemButton>.generate(
                   2,
-                      (int index) => MenuItemButton(
+                  (int index) => MenuItemButton(
                     onPressed: () {
                       switch (index) {
                         case 0:
