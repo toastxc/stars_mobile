@@ -6,8 +6,6 @@ import 'package:stars_mobile/api/lecturer/whoami.dart';
 import 'package:stars_mobile/api/note/destroy.dart';
 import 'package:stars_mobile/api/note/edit.dart';
 import 'package:stars_mobile/api/note/store.dart';
-import 'package:stars_mobile/api/reminder/destroy.dart';
-import 'package:stars_mobile/api/reminder/edit.dart';
 import 'package:stars_mobile/api/reminder/store.dart';
 import 'package:stars_mobile/api/student/index.dart';
 import 'package:stars_mobile/api/student/show.dart';
@@ -17,8 +15,10 @@ class API {
   String password;
   String url;
   http_auth.BasicAuthClient? client;
+
   // laravel user ID
   int? id;
+
   // device ID for firebase
   String? deviceToken;
   bool loggedIn = false;
@@ -91,9 +91,13 @@ class API {
   ) async {
     final response = await client!.post(
       Uri.parse("$url/reminders?student_id=$studentId"),
-      body: ReminderEditBody(reason: reason).toJson(),
+      body: ReminderStoreBody(
+        reason: reason,
+        reminderDate: iso8601string,
+        studentId: studentId,
+      ).toJson(),
     );
-    if (response.statusCode >= 200 && response.statusCode < 300) {
+if (response.statusCode >= 200 && response.statusCode < 300) {
       return (
         response.statusCode,
         ReminderStoreResult.fromJson(jsonDecode(response.body)),
@@ -101,30 +105,6 @@ class API {
     } else {
       return (response.statusCode, null);
     }
-  }
-
-  Future<(int, ReminderDestroyResult)> reminderDelete(int studentId) async {
-    final response = await client!.delete(
-      Uri.parse("$url/reminders/$studentId"),
-    );
-    return (
-      response.statusCode,
-      ReminderDestroyResult.fromJson(jsonDecode(response.body)),
-    );
-  }
-
-  Future<(int, ReminderStoreResult)> reminderEdit(
-    int reminderId,
-    String reason,
-  ) async {
-    final response = await client!.put(
-      Uri.parse("$url/reminders/$reminderId"),
-      body: ReminderEditBody(reason: reason).toJson(),
-    );
-    return (
-      response.statusCode,
-      ReminderStoreResult.fromJson(jsonDecode(response.body)),
-    );
   }
 
   Future<(int, LecturersResult)> lecturersGet(List<int> list) async {

@@ -3,9 +3,6 @@ import 'package:stars_mobile/api/api.dart';
 import 'package:stars_mobile/api/lecturer/query.dart';
 import 'package:stars_mobile/api/note/destroy.dart';
 import 'package:stars_mobile/api/note/store.dart';
-import 'package:stars_mobile/api/reminder/destroy.dart';
-import 'package:stars_mobile/api/reminder/edit.dart';
-import 'package:stars_mobile/api/reminder/store.dart';
 import 'package:stars_mobile/api/student/index.dart';
 import 'package:stars_mobile/api/student/show.dart';
 
@@ -139,67 +136,6 @@ class MockAPI extends API {
       );
     }
     return (fakeStatusCode, NoteStoreResult());
-  }
-
-  @override
-  Future<(int, ReminderStoreResult?)> reminderStore(
-    int studentId,
-    String reason,
-    String iso8601string,
-  ) async {
-    if (fakeStatusCode == 200) {
-      return (
-        200,
-        ReminderStoreResult.fromJson({
-          'reminder': {
-            'student_id': studentId,
-            'lecturer_id': 99,
-            'reason': reason,
-            'id': 10,
-          },
-        }),
-      );
-    }
-    return (fakeStatusCode, ReminderStoreResult());
-  }
-
-  @override
-  Future<(int, ReminderDestroyResult)> reminderDelete(int reminderId) async {
-    if (fakeStatusCode == 200) {
-      return (
-        200,
-        ReminderDestroyResult.fromJson({
-          'reminder': {
-            'student_id': 108,
-            'lecturer_id': 4,
-            'reason': 'This note was deleted',
-            'id': reminderId,
-          },
-        }),
-      );
-    }
-    return (fakeStatusCode, ReminderDestroyResult());
-  }
-
-  @override
-  Future<(int, ReminderStoreResult)> reminderEdit(
-    int reminderId,
-    String content,
-  ) async {
-    if (fakeStatusCode == 200) {
-      return (
-        200,
-        ReminderStoreResult.fromJson({
-          'reminder': {
-            'student_id': 108,
-            'lecturer_id': 4,
-            'reason': content,
-            'id': reminderId,
-          },
-        }),
-      );
-    }
-    return (fakeStatusCode, ReminderStoreResult());
   }
 
   @override

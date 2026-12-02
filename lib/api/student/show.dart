@@ -1,5 +1,3 @@
-import 'package:stars_mobile/api/reminder/store.dart';
-
 class StudentShowResult {
   Student? student;
   List<Notes>? notes;
@@ -17,8 +15,6 @@ class StudentShowResult {
       });
     }
   }
-
-  List<Reminder>? get reminders => null;
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
