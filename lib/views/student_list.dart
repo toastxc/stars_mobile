@@ -93,12 +93,7 @@ class _StudentListState extends State<StudentList> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: TextField(
           controller: _searchandfilter,
-          style: const TextStyle(color: Color.fromARGB(181, 255, 255, 255)),
-          cursorColor: Colors.white,
-          decoration: const InputDecoration(
-            hintText: '...Search...',
-            hintStyle: TextStyle(color: Colors.white54),
-          ),
+          decoration: const InputDecoration(hintText: 'Search'),
         ),
         actions: [
           PopupMenuButton<String>(
