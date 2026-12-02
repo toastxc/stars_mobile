@@ -97,7 +97,7 @@ class API {
         studentId: studentId,
       ).toJson(),
     );
-if (response.statusCode >= 200 && response.statusCode < 300) {
+    if (response.statusCode >= 200 && response.statusCode < 300) {
       return (
         response.statusCode,
         ReminderStoreResult.fromJson(jsonDecode(response.body)),

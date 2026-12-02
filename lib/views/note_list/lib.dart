@@ -105,10 +105,7 @@ class _NoteListState extends State<NoteList> {
           actions: <Widget>[
             TextButton(
               style: TextButton.styleFrom(
-                textStyle: Theme
-                    .of(context)
-                    .textTheme
-                    .labelLarge,
+                textStyle: Theme.of(context).textTheme.labelLarge,
               ),
               child: const Text('Delete'),
               onPressed: () async {
@@ -141,10 +138,7 @@ class _NoteListState extends State<NoteList> {
           actions: <Widget>[
             TextButton(
               style: TextButton.styleFrom(
-                textStyle: Theme
-                    .of(context)
-                    .textTheme
-                    .labelLarge,
+                textStyle: Theme.of(context).textTheme.labelLarge,
               ),
               child: const Text('Submit'),
               onPressed: () async {
@@ -180,10 +174,7 @@ class _NoteListState extends State<NoteList> {
           actions: <Widget>[
             TextButton(
               style: TextButton.styleFrom(
-                textStyle: Theme
-                    .of(context)
-                    .textTheme
-                    .labelLarge,
+                textStyle: Theme.of(context).textTheme.labelLarge,
               ),
               child: const Text('Submit'),
               onPressed: () async {
@@ -245,10 +236,7 @@ class _NoteListState extends State<NoteList> {
           actions: <Widget>[
             TextButton(
               style: TextButton.styleFrom(
-                textStyle: Theme
-                    .of(context)
-                    .textTheme
-                    .labelLarge,
+                textStyle: Theme.of(context).textTheme.labelLarge,
               ),
               child: const Text('Create'),
               onPressed: () async {
@@ -311,27 +299,23 @@ class _NoteListState extends State<NoteList> {
           actions: <Widget>[
             TextButton(
               style: TextButton.styleFrom(
-                textStyle: Theme
-                    .of(context)
-                    .textTheme
-                    .labelLarge,
+                textStyle: Theme.of(context).textTheme.labelLarge,
               ),
 
               child: const Text('Submit'),
               onPressed: () async {
                 Navigator.of(context).pop();
-                print(" ${student!.id!}  ${text.text}  ${selectedDate
-                    .toString()} ");
+                print(
+                  " ${student!.id!}  ${text.text}  ${selectedDate.toString()} ",
+                );
                 var result = await api.reminderStore(
                   student!.id!,
                   text.text,
                   selectedDate.toString(),
                 );
 
-
                 // poll lecturers if we have not authored any notes or reminders.
                 bool contains_us = false;
-
 
                 await fetchReminders();
                 if (!contains_us) {
@@ -362,10 +346,7 @@ class _NoteListState extends State<NoteList> {
         title: Text(
           '${student?.givenName ?? ''} ${student?.familyName ?? ''} ',
         ),
-        backgroundColor: Theme
-            .of(context)
-            .colorScheme
-            .inversePrimary,
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         centerTitle: true,
         actions: [
           // IconButton(
@@ -389,46 +370,44 @@ class _NoteListState extends State<NoteList> {
             if (note.lecturerId == api.id) {
               trailing = MenuAnchor(
                 builder:
-                    (BuildContext context,
-                    MenuController controller,
-                    Widget? child,) {
-                  return IconButton(
-                    onPressed: () {
-                      if (controller.isOpen) {
-                        controller.close();
-                      } else {
-                        controller.open();
-                      }
-                    },
-                    icon: const Icon(Icons.more_vert),
-                    tooltip: 'Show menu',
-                  );
-                },
-                menuChildren: List<MenuItemButton>.generate(
-                  2,
-                      (int index) =>
-                      MenuItemButton(
+                    (
+                      BuildContext context,
+                      MenuController controller,
+                      Widget? child,
+                    ) {
+                      return IconButton(
                         onPressed: () {
-                          switch (index) {
-                            case 0:
-                              _dialogDelete(context, note, api);
-                              break;
-                            case 1:
-                              _dialogEdit(context, note, api);
-
-                            default:
-                              break;
+                          if (controller.isOpen) {
+                            controller.close();
+                          } else {
+                            controller.open();
                           }
                         },
-                        child: Text(menu[index]),
-                      ),
+                        icon: const Icon(Icons.more_vert),
+                        tooltip: 'Show menu',
+                      );
+                    },
+                menuChildren: List<MenuItemButton>.generate(
+                  2,
+                  (int index) => MenuItemButton(
+                    onPressed: () {
+                      switch (index) {
+                        case 0:
+                          _dialogDelete(context, note, api);
+                          break;
+                        case 1:
+                          _dialogEdit(context, note, api);
+
+                        default:
+                          break;
+                      }
+                    },
+                    child: Text(menu[index]),
+                  ),
                 ),
               );
 
-              color = Theme
-                  .of(context)
-                  .colorScheme
-                  .primaryContainer;
+              color = Theme.of(context).colorScheme.primaryContainer;
             }
 
             String title;

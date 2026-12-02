@@ -23,7 +23,11 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 }
 
 Future<void> main() async {
-  var api =  API("https://starstafe.app/api/v1", "test@example.com", "Password1");
+  var api = API(
+    "https://starstafe.app/api/v1",
+    "test@example.com",
+    "Password1",
+  );
 
   if (kDebugMode) {
     // api = API("http://localhost:8080/api/v1", "test@example.com", "Password1");

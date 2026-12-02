@@ -20,8 +20,6 @@ class ReminderStoreBody {
   }
 }
 
-
-
 class ReminderStoreResult {
   int? studentId;
 
