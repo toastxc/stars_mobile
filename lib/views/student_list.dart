@@ -223,13 +223,9 @@ class _StudentListState extends State<StudentList> {
                         '${student.givenName!} ${student.familyName!} (${student.id!})',
                       ),
                     ),
-                    trailing: Container(
-                      alignment: AlignmentGeometry.centerRight,
-                      constraints: BoxConstraints(maxWidth: 250),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: tagsUi,
-                      ),
+                    trailing: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: tagsUi,
                     ),
                   ),
                 );
