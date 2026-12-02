@@ -85,15 +85,15 @@ class API {
   }
 
   Future<(int, ReminderStoreResult?)> reminderStore(
-    int studentId,
+    int? studentId,
     String reason,
-    String iso8601string,
+    String reminderDate,
   ) async {
     final response = await client!.post(
       Uri.parse("$url/reminders?student_id=$studentId"),
       body: ReminderStoreBody(
         reason: reason,
-        reminderDate: iso8601string,
+        reminderDate: reminderDate,
         studentId: studentId,
       ).toJson(),
     );

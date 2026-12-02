@@ -1,8 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get.dart';
-import 'package:stars_mobile/api/reminder/store.dart';
 import 'package:stars_mobile/api/student/show.dart';
-import 'package:stars_mobile/views/note_list/rlib.dart';
 import '../../api/api.dart';
 
 enum Choose { note, reminder }
